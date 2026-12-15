@@ -4,5 +4,6 @@
   "interfaceFontFamily": "Malgun Gothic, Segoe UI",
   "textFontFamily": "Malgun Gothic, Segoe UI",
   "monospaceFontFamily": "Consolas, JetBrains Mono",
-  "baseFontSize": 16
+  "baseFontSize": 16,
+  "showRibbon": true
 }
