@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\0_AI_Bridge\TASK_HISTORY.md"
+type: 실행자산
 tags:
   - 작업이력
   - 로그
@@ -870,3 +871,8 @@ Tailscale serve 프록시 초기화 및 Windows 방화벽 8765 포트 인바운�
 ```
 
 ---
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[SYSTEM_OPERATION_GUIDE]]

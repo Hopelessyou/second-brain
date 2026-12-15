@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\00_Obsidian_Vault\노트북_AI_자동화_전수조사_보고서.md"
+type: 실행자산
 tags:
   - 전수조사
   - 최적화
@@ -14,9 +15,9 @@ tags:
 - **디스크 현황**: `C:\` **409.9 GB 사용 / 65.7 GB 여유** *(위험 구간 근접)* · `G:\` (Google Drive FS) 413.2 GB 사용 / 62.4 GB 여유
 
 > 📚 **지식 베이스 적용**:
-> - [21_앤트로픽_단일루프_통합_서브에이전트_최적화.md](file:///C:/Users/USER/.gemini/config/skills/notion-resources-knowledge/references/01_ai_agents/21_앤트로픽_단일루프_통합_서브에이전트_최적화.md) — 미사용 스킬/플러그인 정리(`skill doctor`), 불필요한 에이전트·프로세스 통합(Folding), 비가역적 위험의 하드 가드레일(Deny/Auth) 적용
-> - [08_AI_1인기업_자동화_비용최적화.md](file:///C:/Users/USER/.gemini/config/skills/notion-resources-knowledge/references/02_monetization_youtube/08_AI_1인기업_자동화_비용최적화.md) — 작업 난이도별 클라우드↔로컬 AI·규칙 기반 파이썬 라우팅을 통한 쿼터·전기세 런웨이 방어
-> - [14_맥미니_AI홈서버_가성비_원격연결.md](file:///C:/Users/USER/.gemini/config/skills/notion-resources-knowledge/references/05_hardware_env/14_맥미니_AI홈서버_가성비_원격연결.md) — 8GB VRAM 물리 한계 내 모델 적재 원칙 및 프라이빗·상시 반복 워커의 하이브리드 분리 전략
+> - [[21_앤트로픽_단일루프_통합_서브에이전트_최적화]] — 미사용 스킬/플러그인 정리(`skill doctor`), 불필요한 에이전트·프로세스 통합(Folding), 비가역적 위험의 하드 가드레일(Deny/Auth) 적용
+> - [[08_AI_1인기업_자동화_비용최적화]] — 작업 난이도별 클라우드↔로컬 AI·규칙 기반 파이썬 라우팅을 통한 쿼터·전기세 런웨이 방어
+> - [[14_맥미니_AI홈서버_가성비_원격연결]] — 8GB VRAM 물리 한계 내 모델 적재 원칙 및 프라이빗·상시 반복 워커의 하이브리드 분리 전략
 
 ---
 
@@ -156,7 +157,7 @@ flowchart TB
 
 ## 2. 로컬 AI 이관 및 클라우드↔로컬 하이브리드 라우팅 전략
 
-> 핵심 원칙 ([08_AI_1인기업_자동화_비용최적화.md](file:///C:/Users/USER/.gemini/config/skills/notion-resources-knowledge/references/02_monetization_youtube/08_AI_1인기업_자동화_비용최적화.md)): **"LLM이 아예 필요 없는 감시·폴링은 Python(0원)으로, 정형 분류·요약·초안은 로컬 RTX 4060(0원)으로, 클라우드 Antigravity(Gemini 4)는 오직 고난도 추론·웹 리서치·취업 전략에만 집중 투입한다."**
+> 핵심 원칙 ([[08_AI_1인기업_자동화_비용최적화]]): **"LLM이 아예 필요 없는 감시·폴링은 Python(0원)으로, 정형 분류·요약·초안은 로컬 RTX 4060(0원)으로, 클라우드 Antigravity(Gemini 4)는 오직 고난도 추론·웹 리서치·취업 전략에만 집중 투입한다."**
 
 ### 2-1. 작업별 이관 매트릭스 (4-Tier Routing)
 
@@ -349,3 +350,11 @@ flowchart TB
 - [ ] `agy_bridge.py`에 `agy.exe` CLI 폴백 추가 + 방치된 `error_1/2.json` 정리
 - [ ] `llm.py` Reviewer 조건 최적화(단순 GREEN 응답 지연 50% 단축) + Nova `/remember`·`/watch` 취업 시드 데이터 등록
 - [ ] ComfyUI 미사용 모델(~35GB) 및 `browser_recordings`(1.51GB) 선택적 정리
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[21_앤트로픽_단일루프_통합_서브에이전트_최적화]]
+- [[08_AI_1인기업_자동화_비용최적화]]
+- [[14_맥미니_AI홈서버_가성비_원격연결]]
+- [[개념_로컬AI_비용최적화]]

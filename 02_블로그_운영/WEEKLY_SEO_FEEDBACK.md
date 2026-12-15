@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\analytics\WEEKLY_SEO_FEEDBACK.md"
+type: 실행자산
 tags:
   - 블로그
   - SEO
@@ -60,3 +61,10 @@ tags:
 
 ## 3. 🚫 사용자가 반려한 항목 (절대 적용 금지)
 - `2026-W49-03` [코인 카테고리 (강점 확대)]: 코인 원고 작성 시 기사 속 특정 프로젝트/코인 고유명사와 구체적 원인어('암호 우려', '시가총액', '팩트체크')를 소제목 및 해시태그 상위 5개에 필수 병기
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[02_네이버_홈판_애드포스트_수익화]]
+- [[07_AI브라우저_어사이드_네이버블로그_자동화]]
+- [[개념_네이버블로그_SEO]]

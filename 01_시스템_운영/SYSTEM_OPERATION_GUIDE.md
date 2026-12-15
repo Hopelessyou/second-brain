@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\SYSTEM_OPERATION_GUIDE.md"
+type: 실행자산
 tags:
   - 시스템
   - 자동화
@@ -111,3 +112,12 @@ flowchart TB
 | **Notion 대기 건수 0토큰 조회** | `python "C:\Users\USER\.jabi\notion_pre_gate.py" --mode check-all` |
 | **키워드 순위 수동 즉시 기록** | `python "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\collect_blog_stats.py" --days 7 --yesterday --check-ranks --sync-sheet` |
 | **원격 접속 (Tailscale)** | RDP: `100.80.31.90` · SSH: `ssh USER@100.80.31.90` |
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[21_앤트로픽_단일루프_통합_서브에이전트_최적화]]
+- [[08_AI_1인기업_자동화_비용최적화]]
+- [[14_맥미니_AI홈서버_가성비_원격연결]]
+- [[개념_로컬AI_비용최적화]]
+- [[개념_하네스_에이전트루프]]

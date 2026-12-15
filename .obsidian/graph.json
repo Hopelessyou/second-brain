@@ -1,0 +1,93 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:00_HOME OR path:00_MOC",
+      "color": {
+        "a": 1,
+        "rgb": 11032055
+      }
+    },
+    {
+      "query": "path:00_개념_브릿지",
+      "color": {
+        "a": 1,
+        "rgb": 3718648
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/06_career_job",
+      "color": {
+        "a": 1,
+        "rgb": 16281969
+      }
+    },
+    {
+      "query": "path:01_시스템_운영 OR path:02_블로그_운영",
+      "color": {
+        "a": 1,
+        "rgb": 3462041
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/01_ai_agents",
+      "color": {
+        "a": 1,
+        "rgb": 6333946
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/02_monetization_youtube",
+      "color": {
+        "a": 1,
+        "rgb": 16096779
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/03_learning_mindset",
+      "color": {
+        "a": 1,
+        "rgb": 8490232
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/04_health_fitness",
+      "color": {
+        "a": 1,
+        "rgb": 8703000
+      }
+    },
+    {
+      "query": "path:04_노션_지식베이스/05_hardware_env",
+      "color": {
+        "a": 1,
+        "rgb": 3003583
+      }
+    },
+    {
+      "query": "path:03_AI_Bridge_로그",
+      "color": {
+        "a": 1,
+        "rgb": 4674921
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.15,
+  "lineSizeMultiplier": 0.9,
+  "collapse-forces": false,
+  "centerStrength": 0.42,
+  "repelStrength": 12.5,
+  "linkStrength": 0.85,
+  "linkDistance": 210,
+  "scale": 0.85,
+  "close": false
+}

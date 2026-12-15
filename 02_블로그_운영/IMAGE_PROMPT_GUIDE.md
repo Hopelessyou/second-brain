@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\IMAGE_PROMPT_GUIDE.md"
+type: 실행자산
 tags:
   - 블로그
   - ComfyUI
@@ -139,3 +140,10 @@ tags:
   }
 ]
 ```
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[06_피터레벨스_1인기업_AI서비스_해부]]
+- [[개념_로컬AI_비용최적화]]
+- [[개념_네이버블로그_SEO]]

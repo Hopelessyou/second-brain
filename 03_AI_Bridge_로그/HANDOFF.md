@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\0_AI_Bridge\HANDOFF.md"
+type: 실행자산
 tags:
   - 인수인계
   - 로그
@@ -59,3 +60,8 @@ tags:
 - **다음 할 일**:
   1. 게이밍 PC 로그인 후 관리자 PowerShell에서 `tailscale set --unattended` 실행 (또는 `원격_기능_원클릭_복구.bat` 실행)
   2. 게이밍 PC에서 `0_AI_Bridge\Register_ChatLog_Sync.bat` 더블클릭해 게이밍 PC 대화 로그 15분 백업 등록
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[SYSTEM_OPERATION_GUIDE]]

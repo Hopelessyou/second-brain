@@ -1,9 +1,11 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\LOW_QUALITY_RECOVERY_PLAYBOOK.md"
+type: 실행자산
 tags:
   - 블로그
   - 저품질복구
+  - SEO
 ---
 
 # 🛡️ 네이버 블로그 저품질·검색 누락(AI 스팸 필터) 실전 대응 플레이북
@@ -65,3 +67,9 @@ tags:
 
 ## 4. 📊 일일 모니터링 연동 (`daily_health_check.py`)
 - 매일 오후 21:00 자동 실행되는 `daily_health_check.py`가 **제목 색인 노출 비율(`0/6` → `1/6` 이상 회복 여부)**과 **조회수 반등**을 추적해 구글 시트 `'일일_상태_모니터링'` 탭의 **L열(이슈)** 및 **M열(권장 대응 조치)**에 자동 기록합니다.
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[02_네이버_홈판_애드포스트_수익화]]
+- [[개념_네이버블로그_SEO]]

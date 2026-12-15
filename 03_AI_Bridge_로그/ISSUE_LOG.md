@@ -1,6 +1,7 @@
 ---
 updated: 2026-12-16
 source: "G:\내 드라이브\AI_Supercomputer\0_AI_Bridge\ISSUE_LOG.md"
+type: 실행자산
 tags:
   - 이슈로그
   - 로그
@@ -660,3 +661,8 @@ pause
 - **감지 및 반영 시각**: `2026-12-11 16:49:35`
 - **수정된 파일**: `admin_setup.ps1`
 - **동기화 상태**: Google Drive (`AI_Supercomputer`)에 자동 반영 완료.
+
+---
+
+## 📚 적용된 지식 (Applied Knowledge)
+- [[SYSTEM_OPERATION_GUIDE]]
