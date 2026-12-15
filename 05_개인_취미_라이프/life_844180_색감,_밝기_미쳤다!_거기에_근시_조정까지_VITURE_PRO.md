@@ -95,4 +95,4 @@ tags:
 ## 🌿 라이프보관 허브
 - **소속 허브**: [[MOC_07_라이프보관]]
 - [[life_17a5e3_Can_You_Build_a_Gaming_Laptop_From|Can You Build a Gaming Laptop From AliExpress Parts!]]
-- [[life_7f1c6d_요즘_난리_난_AI_안경,_3개월_동안_매일_써봤더니_결과가|요즘 난리 난 AI 안경, 3개월 동안 매일 써봤더니 결과가..]]
+- [[life_576c2b_갤럭시Z_폴드9_맥스_-_삼성_또_이상한거_개발해요|갤럭시Z 폴드9 맥스 - 삼성 또 이상한거 개발해요]]
