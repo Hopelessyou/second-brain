@@ -3,7 +3,6 @@ notion_id: "40847586-31db-8155-91f5-fe48b29db177"
 title: "OpenAI 연구원이 공개한 프롬프트 한 줄"
 type: "영상"
 status: "보관"
-importance: "★★★★★"
 areas:
   - "시스템/자동화"
   - "학습/자기계발"
@@ -14,6 +13,11 @@ tags:
   - "코딩"
   - "학습법"
 url: "https://youtube.com/watch?v=xyTPUdJhxLM"
+importance: "A+ (80~89)"
+quality_score: 82
+quality_axes: "근거18/재현21/밀도21/지속22"
+urgency: "🔥 즉시적용"
+quality_reason: "분량은 짧으나 소크라테스식 튜터링 프롬프트 원칙의 즉시 적용성과 지속 가치가 높음"
 synced_at: "2026-11-11"
 ---
 

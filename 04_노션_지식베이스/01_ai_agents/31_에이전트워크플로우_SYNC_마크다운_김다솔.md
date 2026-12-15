@@ -3,7 +3,6 @@ notion_id: "41547586-31db-8164-af4f-d5ffa44b8826"
 title: "최상위 1%만 아는 AI 활용법, \\\"안 쓰는 사람과 10배 차이나요\\\" [김다솔 대표]"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -14,6 +13,11 @@ tags:
   - "생산성자동화"
   - "1인기업"
 url: "https://youtube.com/watch?v=fA-OBdjvhsE"
+importance: "A (70~79)"
+quality_score: 79
+quality_axes: "근거18/재현21/밀도20/지속20"
+urgency: "🔥 즉시적용"
+quality_reason: "1장 마크다운 SYNC 공식·80:20 사전 설계 합의 등 실무 적용·재사용성 우수"
 synced_at: "2026-12-12"
 ---
 

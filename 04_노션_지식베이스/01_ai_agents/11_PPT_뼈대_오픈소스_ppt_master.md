@@ -3,7 +3,6 @@ notion_id: "40d47586-31db-8130-8cbb-cf31254a4c6a"
 title: "직장인 야근 탈출 치트키? PPT 뼈대 제대로 만들어주는 미친 오픈소스.. ㄷㄷ"
 type: "영상"
 status: "보관"
-importance: "★★★★☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -13,6 +12,11 @@ tags:
   - "오픈소스"
   - "PPT"
 url: "https://youtube.com/watch?v=FIH_ZAxtQtU"
+importance: "A (70~79)"
+quality_score: 75
+quality_axes: "근거20/재현20/밀도18/지속17"
+urgency: "📌 참고보관"
+quality_reason: "GitHub 오픈소스 스킬(ppt-master) 연동법이 구체적이며 포트폴리오·발표 자료에 실용적"
 synced_at: "2026-11-11"
 ---
 

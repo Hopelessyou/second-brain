@@ -3,7 +3,6 @@ notion_id: "43647586-31db-81c0-9f13-f04db7d15156"
 title: "엔비디아 GPU 임대 파장...AI 판도 변화·반도체 전략 | 노근창 세미콘리서치랩 대표ㅣ김치형 앵커"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "재정/투자"
   - "부업/비즈니스"
@@ -17,6 +16,11 @@ tags:
   - "메모리반도체"
   - "사이버보안"
 url: "https://youtube.com/watch?v=sf1cPGscdbo"
+importance: "B (55~69)"
+quality_score: 64
+quality_axes: "근거19/재현12/밀도18/지속15"
+urgency: "🧊 장기교양"
+quality_reason: "자막 미수집(설명란 기반) 한계가 있고 거시 반도체 동향 성격으로 장기 교양 수준"
 synced_at: "2026-12-16"
 ---
 

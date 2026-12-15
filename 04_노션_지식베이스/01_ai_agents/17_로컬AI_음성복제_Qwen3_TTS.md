@@ -3,7 +3,6 @@ notion_id: "41547586-31db-814c-a2b0-ed0e673c8833"
 title: "10초 녹음으로 내 목소리를 복제하는 음성 AI, 사용료 0원으로 만들기 | 로컬 AI"
 type: "영상"
 status: "보관"
-importance: "★★★★★"
 areas:
   - "시스템/자동화"
   - "부업/비즈니스"
@@ -14,6 +13,11 @@ tags:
   - "Qwen3TTS"
   - "구글코랩"
 url: "https://youtube.com/watch?v=IgUqgcZj664"
+importance: "S (90+)"
+quality_score: 90
+quality_axes: "근거22/재현24/밀도22/지속22"
+urgency: "🔥 즉시적용"
+quality_reason: "Colab 무료 GPU+Qwen3-TTS 코드·수치 완비, 얼굴 없는 보이스오버 유튜브 0원 즉시 재현"
 synced_at: "2026-11-19"
 ---
 

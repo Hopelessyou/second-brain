@@ -3,7 +3,6 @@ notion_id: "42d47586-31db-814b-b291-c701d492bda4"
 title: "MCP 그만좀 죽여주세요. 업글되어 돌아 왔다. - Skills over MCP 파헤치기"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -16,6 +15,11 @@ tags:
   - "AI에이전트"
   - "하네스엔지니어링"
 url: "https://youtube.com/watch?v=gcUO4aQHc3I"
+importance: "A+ (80~89)"
+quality_score: 84
+quality_axes: "근거21/재현20/밀도22/지속21"
+urgency: "🔥 즉시적용"
+quality_reason: "MCP skill:// 지연 로딩·Tool Search 토큰 절감·신뢰 경계 설계로 현재 하네스 최적화 직결"
 synced_at: "2026-12-12"
 ---
 

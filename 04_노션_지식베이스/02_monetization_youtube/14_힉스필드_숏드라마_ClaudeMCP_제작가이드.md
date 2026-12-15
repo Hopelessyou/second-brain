@@ -3,7 +3,6 @@ notion_id: "41d47586-31db-814d-b364-dd618f5481ab"
 title: "초보도 AI 드라마 한 번에⚡대사만 주면 완성 영상까지 알아서 나옵니다 (힉스필드 숏드라마)"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "부업/비즈니스"
   - "시스템/자동화"
@@ -16,6 +15,11 @@ tags:
   - "자동화"
   - "부업"
 url: "https://youtube.com/watch?v=uG7_MR314ew"
+importance: "B (55~69)"
+quality_score: 69
+quality_axes: "근거17/재현20/밀도17/지속15"
+urgency: "📌 참고보관"
+quality_reason: "특정 상용 툴(Higgsfield) MCP 연동 단계는 상세하나 플랫폼 종속성으로 지속 가치 보통"
 synced_at: "2026-12-12"
 ---
 

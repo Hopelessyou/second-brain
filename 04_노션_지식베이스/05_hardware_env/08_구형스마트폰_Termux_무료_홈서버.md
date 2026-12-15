@@ -3,7 +3,6 @@ notion_id: "42147586-31db-81e4-b696-c6d14f4d0bf1"
 title: "서랍 속 안 쓰는 폰으로 홈서버를 만들어봤습니다 (추가 비용 0원)"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "일상/취미"
@@ -17,6 +16,11 @@ tags:
   - "WebDAV"
   - "비용최적화"
 url: "https://youtube.com/watch?v=op-mzgyhGAU"
+importance: "A+ (80~89)"
+quality_score: 81
+quality_axes: "근거20/재현22/밀도20/지속19"
+urgency: "📌 참고보관"
+quality_reason: "Termux+Jellyfin+Syncthing+Tailscale 0원 홈서버 명령어·구성표가 탄탄함"
 synced_at: "2026-12-05"
 ---
 

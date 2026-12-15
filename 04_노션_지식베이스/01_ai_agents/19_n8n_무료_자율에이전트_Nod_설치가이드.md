@@ -3,7 +3,6 @@ notion_id: "42f47586-31db-81ac-abb8-f22efb38bc5d"
 title: "n8n's New FREE Agent - Full Setup Guide (Nod Tutorial)"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -15,6 +14,11 @@ tags:
   - "n8n"
   - "Nod"
 url: "https://www.youtube.com/watch?v=J2xSrDdZSLQ"
+importance: "A (70~79)"
+quality_score: 76
+quality_axes: "근거19/재현21/밀도18/지속18"
+urgency: "📌 참고보관"
+quality_reason: "BYOM·Vault 자격증명 격리·VPS 구동 단계가 상세한 실전 대안 가이드"
 synced_at: "2026-12-08"
 ---
 

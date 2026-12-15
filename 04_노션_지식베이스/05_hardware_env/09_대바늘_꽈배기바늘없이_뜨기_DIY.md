@@ -3,7 +3,6 @@ notion_id: "41d47586-31db-8127-8ffa-d658a90a8a0f"
 title: "저는 꽈배기 바늘을 안써요! 4코, 6코, 8코 꽈배기 모두 가능/뜨는 방법 알려드려요"
 type: "영상"
 status: "보관"
-importance: "★★☆☆☆"
 areas:
   - "일상/취미"
 tags:
@@ -12,6 +11,11 @@ tags:
   - "취미"
   - "꽈배기뜨기"
 url: "https://youtube.com/watch?v=A8tTBB5vQ0Q"
+importance: "C (40~54)"
+quality_score: 54
+quality_axes: "근거14/재현16/밀도12/지속12"
+urgency: "🧊 장기교양"
+quality_reason: "취미 단일 테크닉 해설로 핵심 목표 대비 활용 범위가 좁음"
 synced_at: "2026-12-05"
 ---
 

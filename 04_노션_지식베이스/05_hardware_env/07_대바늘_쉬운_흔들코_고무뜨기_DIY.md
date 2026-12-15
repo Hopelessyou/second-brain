@@ -3,7 +3,6 @@ notion_id: "41c47586-31db-8149-a448-c7b86ede623a"
 title: "쉽게 흔들코 만들기, 흔들코만들기 어려웠다면 꼭 보세요!"
 type: "영상"
 status: "보관"
-importance: "★★★★☆"
 areas:
   - "일상/취미"
 tags:
@@ -14,6 +13,11 @@ tags:
   - "DIY"
   - "취미"
 url: "https://youtube.com/watch?v=9_TGNX1hGa0"
+importance: "B (55~69)"
+quality_score: 66
+quality_axes: "근거16/재현19/밀도15/지속16"
+urgency: "🧊 장기교양"
+quality_reason: "초보용 흔들코 단계 설명은 친절하나 특정 취미 단일 기법"
 synced_at: "2026-11-19"
 ---
 

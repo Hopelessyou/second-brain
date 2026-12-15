@@ -3,7 +3,6 @@ notion_id: "43347586-31db-812c-bbbb-cb64bd62490a"
 title: "컴퓨터 수리기사가 싫어한다는 장비의 정체"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "일상/취미"
@@ -14,6 +13,11 @@ tags:
   - "네트워크"
   - "보안"
 url: "https://youtube.com/watch?v=5RycLXuyx0k"
+importance: "A (70~79)"
+quality_score: 76
+quality_axes: "근거19/재현18/밀도19/지속20"
+urgency: "📌 참고보관"
+quality_reason: "OS 다운·BIOS 단계까지 제어하는 KVM-over-IP 원리와 소프트웨어 원격 비교 명확"
 synced_at: "2026-12-12"
 ---
 

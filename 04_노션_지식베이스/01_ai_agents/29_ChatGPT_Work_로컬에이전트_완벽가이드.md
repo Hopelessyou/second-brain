@@ -3,7 +3,6 @@ notion_id: "41d47586-31db-812a-9e6f-e60391a2368e"
 title: "ChatGPT Work 완벽 가이드, 세팅부터 자동화까지 이 영상 하나로 끝납니다"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -16,6 +15,11 @@ tags:
   - "브라우저자동화"
   - "생산성"
 url: "https://youtube.com/watch?v=-qNPPDEEExQ"
+importance: "A (70~79)"
+quality_score: 73
+quality_axes: "근거18/재현20/밀도18/지속17"
+urgency: "📌 참고보관"
+quality_reason: "로컬 폴더·브라우저·예약 루틴 단계가 깔끔하나 특정 플랫폼 UI에 다소 종속"
 synced_at: "2026-12-12"
 ---
 

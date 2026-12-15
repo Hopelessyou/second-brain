@@ -3,7 +3,6 @@ notion_id: "41747586-31db-810f-9a15-fd58f33d981c"
 title: "8비트로 연습한 AI 에이전트, 원래 정밀도와 0.7점 차 | InterQ-RL 양자화 강화학습 리뷰"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -13,6 +12,11 @@ tags:
   - "양자화"
   - "논문리뷰"
 url: "https://youtube.com/watch?v=CUk4YMBzPfk"
+importance: "A+ (80~89)"
+quality_score: 82
+quality_axes: "근거24/재현16/밀도22/지속20"
+urgency: "🧊 장기교양"
+quality_reason: "ICLR 2027 논문 원리·수치(BF16 대비 0.7%p 차) 검증성 최상이나 실무 직접 적용은 제한적"
 synced_at: "2026-12-12"
 ---
 

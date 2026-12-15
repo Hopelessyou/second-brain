@@ -3,7 +3,6 @@ notion_id: "42f47586-31db-81d8-9966-e422c757008c"
 title: "내가 빠져야 AI가 밤새 일합니다 (스킬 포함)"
 type: "영상"
 status: "보관"
-importance: "★★★★★"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -17,6 +16,11 @@ tags:
   - "하네스엔지니어링"
   - "생산성자동화"
 url: "https://www.youtube.com/watch?v=IzIhztqYAMc"
+importance: "S (90+)"
+quality_score: 92
+quality_axes: "근거22/재현25/밀도23/지속22"
+urgency: "🔥 즉시적용"
+quality_reason: "5줄 합의·숫자 심판·가역성 경계·독립 검수까지 바로 쓸 수 있는 완성형 무인 코딩 스킬"
 synced_at: "2026-12-08"
 ---
 

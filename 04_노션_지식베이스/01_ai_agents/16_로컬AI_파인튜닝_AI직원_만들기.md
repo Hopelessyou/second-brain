@@ -3,7 +3,6 @@ notion_id: "41547586-31db-8108-8242-ec3b88e3ae0b"
 title: "내 지식을 배우는 AI 직원 만들기 | 로컬 AI 파인튜닝 (시즌2 EP.3)"
 type: "영상"
 status: "보관"
-importance: "★★★★★"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -14,6 +13,11 @@ tags:
   - "허깅페이스"
   - "1인기업"
 url: "https://youtube.com/watch?v=aIxgpOTxwwQ"
+importance: "A+ (80~89)"
+quality_score: 86
+quality_axes: "근거21/재현21/밀도22/지속22"
+urgency: "📌 참고보관"
+quality_reason: "RAG(단기) vs SFT(장기) 아키텍처와 무료 Colab 학습 흐름이 체계적이고 재사용성 우수"
 synced_at: "2026-11-14"
 ---
 

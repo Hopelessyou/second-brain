@@ -3,7 +3,6 @@ notion_id: "41547586-31db-81a7-87a8-d50a82a4ecb2"
 title: "EP. 5 | 네이버 블로그 자동화, 돈 내고 쓰지 마세요｜Codex 프로그램 소스 무료 공개"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "부업/비즈니스"
   - "시스템/자동화"
@@ -14,6 +13,11 @@ tags:
   - "멀티에이전트"
   - "오픈소스"
 url: "https://youtube.com/watch?v=9hAcDsqHlR4"
+importance: "A+ (80~89)"
+quality_score: 81
+quality_axes: "근거20/재현22/밀도20/지속19"
+urgency: "🔥 즉시적용"
+quality_reason: "무료 오픈소스(blogauto-naver) 4대 에이전트 구조와 티스토리 연계 코드·설정 구체적"
 synced_at: "2026-12-12"
 ---
 

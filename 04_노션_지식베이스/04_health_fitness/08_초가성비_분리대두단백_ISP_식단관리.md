@@ -3,7 +3,6 @@ notion_id: "42847586-31db-81e6-96fe-d4277e3cc052"
 title: "트레이너 사이에서 난리남"
 type: "영상"
 status: "보관"
-importance: "★★★★☆"
 areas:
   - "건강/라이프"
   - "재정/투자"
@@ -16,6 +15,11 @@ tags:
   - "건강관리"
   - "비용최적화"
 url: "https://youtube.com/watch?v=NaMbLbnkiFw"
+importance: "A+ (80~89)"
+quality_score: 80
+quality_axes: "근거22/재현22/밀도19/지속17"
+urgency: "🔥 즉시적용"
+quality_reason: "20g당 157원 실측 원가·원료 출처(FDA 그린리스트) 검증이 탄탄한 식단 비용 최적화"
 synced_at: "2026-12-05"
 ---
 

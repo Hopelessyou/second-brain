@@ -3,7 +3,6 @@ notion_id: "43347586-31db-81cf-b916-e7b12c1c52bf"
 title: "모니터 없이 24시간 일하는 컴퓨터의 비밀? #HDMI더미플러그 #AI자동화"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "일상/취미"
@@ -14,6 +13,11 @@ tags:
   - "홈서버"
   - "컴퓨터유즈"
 url: "https://youtube.com/watch?v=LXu386ClMJU"
+importance: "A (70~79)"
+quality_score: 74
+quality_axes: "근거18/재현19/밀도18/지속19"
+urgency: "📌 참고보관"
+quality_reason: "헤드리스 PC 원격·Computer Use 멈춤 해결에 유용한 실전 하드웨어 팁"
 synced_at: "2026-12-12"
 ---
 

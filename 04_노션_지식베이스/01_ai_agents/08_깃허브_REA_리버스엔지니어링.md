@@ -3,7 +3,6 @@ notion_id: "40047586-31db-819e-a549-c9f19e56c1c5"
 title: "[Deep SLASH] 개발자들 단체 멘붕...깃허브 발칵 뒤집은 'REA' 완벽 정리"
 type: "영상"
 status: "보관"
-importance: "★★★☆☆"
 areas:
   - "시스템/자동화"
   - "커리어/직무"
@@ -14,6 +13,11 @@ tags:
   - "AI"
   - "REA"
 url: "https://youtube.com/watch?v=3NFwU6dAUws"
+importance: "B (55~69)"
+quality_score: 61
+quality_axes: "근거16/재현13/밀도17/지속15"
+urgency: "🧊 장기교양"
+quality_reason: "화제의 역설계 오픈소스 개념 파악용으로 유익하나 설치·실습·한계 검증이 간략함"
 synced_at: "2026-11-11"
 ---
 
