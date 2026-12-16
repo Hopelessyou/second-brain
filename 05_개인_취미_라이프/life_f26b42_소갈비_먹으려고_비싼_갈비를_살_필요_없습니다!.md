@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "B (55~69)"
 quality_score: 63
 urgency: "📌 참고보관"
-updated: 2026-12-16
+updated: 2026-12-17
 tags:
   - 라이프보관
   - 요리
