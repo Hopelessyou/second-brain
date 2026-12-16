@@ -10,7 +10,7 @@ tags:
 
 # 🤖 노바(Nova) AI 비서 작동 원리 & 실전 가이드
 
-> 🔗 **전체 PC 자동화·로컬 AI 통합 운영 문서**: [[SYSTEM_OPERATION_GUIDE]]
+> 🔗 **전체 PC 자동화·로컬 AI 통합 운영 문서**: [[SYSTEM_OPERATION_GUIDE]] · **고도화 진행 현황**: [[NOVA_UPGRADE_LOG]]
 
 노바(Nova)는 **외부 유료 API 비용 없이 내 PC(RTX 4060 · Ollama · Whisper · FFmpeg)에서 100% 로컬로 동작**하며, 텔레그램으로 원격 지시하고 라이브 월페이퍼로 실시간 상태를 관제하는 **1인 크리에이터 전용 AI 비서**입니다.
 
@@ -147,6 +147,7 @@ flowchart TD
 ---
 
 ## 📚 적용된 지식 (Applied Knowledge)
+- [[NOVA_UPGRADE_LOG]]
 - [[12_AI비서_자비_크몽_105만원_수익화실험]]
 - [[16_로컬AI_파인튜닝_AI직원_만들기]]
 - [[13_클로드코드_영상편집_8단계_자동화]]

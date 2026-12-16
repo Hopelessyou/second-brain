@@ -39,6 +39,7 @@ tags:
 ## 🖥️ 3. 실행 자산 — 시스템 & 로컬 AI 운영
 - [[SYSTEM_OPERATION_GUIDE|🖥️ 전체 자동화 & 로컬 AI 통합 운영 가이드]]
 - [[NOVA_SYSTEM_GUIDE|🤖 노바(Nova) 텔레그램 비서 작동 가이드]]
+- [[NOVA_UPGRADE_LOG|🚀 노바(Nova) 로컬 AI 고도화 진행 현황 보고서]]
 - [[노트북_AI_자동화_전수조사_보고서|🔬 노트북 AI·자동화 전수조사 & 최적화 보고서]]
 
 ## ✍️ 4. 실행 자산 — 블로그 자동화 & SEO
