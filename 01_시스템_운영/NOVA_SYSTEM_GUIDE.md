@@ -32,9 +32,11 @@ flowchart LR
 | 핵심 모듈 | 역할 |
 | :--- | :--- |
 | [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py) | 텔레그램 명령 수신, 인라인 버튼 승인(HITL), 작업 오케스트레이션 |
-| [llm.py](file:///G:/내%20드라이브/nova-assistant/llm.py) | Ollama 연동(일시 오류 최대 3회 자동 재시도), **ReAct 자율 도구 호출 루프(최대 3단계)**, RAG 지식 주입, 2단계 검수, 3색 게이트 |
-| [assistant_tools.py](file:///G:/내%20드라이브/nova-assistant/assistant_tools.py) | 자율 도구 10종(웹검색·파일·노트·할일·기억·워처), 채용/리드 워처 스캔 및 맞춤 초안, 모닝 브리핑 생성 |
-| [memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py) | SQLite 기반 프로젝트별(P1~P4) 기억, **영구 개인 기억(`user_profile_facts`)**, **할일(`tasks`)**, **워처(`watchers`)** |
+| [llm.py](file:///G:/내%20드라이브/nova-assistant/llm.py) | Ollama 네이티브 Function Calling(최대 6스텝), 동적 도구 필터링, 서킷 브레이커(연속 3오류 차단), 자동 `/pro` 에스컬레이션, 자가학습 `lessons` 주입, 2단계 검수 |
+| [assistant_tools.py](file:///G:/내%20드라이브/nova-assistant/assistant_tools.py) | 자율 도구 19종(노션 CRUD·우체통·화이트리스트 CLI·문서비교·교훈저장·웹검색·할일·워처), 코드 레벨 시크릿/폐기 차단, `/overnight` 야간 작업 실행기, 고도화 모닝 브리핑 |
+| [rag.py](file:///G:/내%20드라이브/nova-assistant/rag.py) | B안 `quality_score`·`🔥즉시적용` 가중치 + 60초 mtime Hot-Reload 로컬 RAG (`notion-resources-knowledge` + `second-brain/00_MOC` 92건 통합 색인) |
+| [memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py) | SQLite 기반 프로젝트별(P1~P4) 기억, 영구 기억(`user_profile_facts`), **자가학습 교훈(`lessons`)**, **야간 작업 큐(`overnight_jobs`)**, 할일(`tasks`), 워처(`watchers`) |
+| [video_editor.py](file:///G:/내%20드라이브/nova-assistant/video_editor.py) | `/autocut` · `/cut` 9:16 세로 쇼츠 NVENC 변환 + **Whisper 쇼츠 안전영역(`MarginV=420`) ASS 자막 번인** + **`-14 LUFS` 오디오 표준화** |
 | [media_tools.py](file:///G:/내%20드라이브/nova-assistant/media_tools.py) | 오디오 잡음/음량 전처리 + `large-v3-turbo` 전사 + 환각 필터 + LLM 문맥 교정 |
 | [video_pipeline.py](file:///G:/내%20드라이브/nova-assistant/video_pipeline.py) | `/edit` C안(요약+3안 기획), 전사 캐시, 하단 25% 자막 감지, 스토리 아크 편집, B안 파일명 |
 | [content_factory.py](file:///G:/내%20드라이브/nova-assistant/content_factory.py) | 3인 콘텐츠 공장(리서처→작가→검수자) 및 **단계별 디스크 체크포인트/이어하기** |
@@ -56,10 +58,13 @@ flowchart LR
 
 ---
 
-## 2-1. 능동형 모닝 브리핑 & 채용/리드 워처 (B안 2단계)
+## 2-1. 능동형 모닝 브리핑 · `/overnight` 야간 자율 큐 · 자가학습 (`/lessons`)
 
-- **매일 `09:00` (`CRON_HOUR`) 자동 브리핑**: 오늘/대기 중인 할일·마감, 활성 워처 수, 승인 대기 건수를 텔레그램으로 먼저 보고합니다. (`/briefing`으로 언제든 즉시 조회 가능)
-- **주기적 워처 스캔 (`JABI_WATCH_INTERVAL_MIN`, 기본 120분)**: `/watch 추가`로 등록한 채용 사이트/RSS/검색 키워드에 새 항목이 뜨면 **영구 개인 기억(이력서·강점)을 반영한 맞춤형 지원/제안 초안**을 작성해 텔레그램으로 즉시 푸시합니다.
+- **매일 `09:00` (`CRON_HOUR`) 통합 모닝 브리핑 (`/briefing`)**: 미완료 할일, **오늘 바로 써먹을 S/A+ `🔥 즉시적용` 지식 Top 3**, **공유 우체통(`AGENT_INBOX.md`) 대기 여부**, 야간 `/overnight` 완료 내역, 활성 워처·자가학습 교훈 수를 1장으로 푸시합니다.
+- **🌙 `/overnight [지금] <목표>` 야간 자율 작업 큐**: 취침 전 목표를 등록하면 **가역 경계(로컬 `drafts/` 초안 저장 전용 — 삭제·발행·외부전송 금지)** 안에서 새벽(01:00~06:00) 자동 처리 후, 독립 검수자(Reviewer)가 **아침 5칸 브리핑(결과물·완료/잔여·검증/미검증·막힌 점·최종 결정)**과 `.md` 파일을 텔레그램으로 보냅니다.
+- **🧠 `/lessons` 자가학습 메모리**: `/lessons 추가 <규칙>` 또는 대화 중 *"앞으로는 ~해줘"* 피드백을 주면 SQLite `lessons`에 영구 저장되어 매 턴 시스템 프롬프트에 자동 반영됩니다.
+- **🚀 1클릭 `/pro` 자동 에스컬레이션**: 고난도 아키텍처·리팩토링 또는 도구 연속 오류(서킷 브레이커) 감지 시 응답 하단에 **`[🚀 안티그래비티(/pro)로 넘기기]`** 버튼이 자동 표시됩니다.
+- **주기적 워처 스캔 (`JABI_WATCH_INTERVAL_MIN`, 기본 120분)**: `/watch 추가`로 등록한 채용 사이트/RSS/검색 키워드에 새 항목이 뜨면 맞춤형 지원/제안 초안을 작성해 텔레그램으로 푸시합니다.
 
 ---
 
