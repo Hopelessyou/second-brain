@@ -111,7 +111,9 @@ flowchart TB
 | **Nova 봇 재기동** | `Start-ScheduledTask -TaskName "NovaAssistantBot"` (중복 실행은 Mutex가 자동 차단) |
 | **Notion 대기 건수 0토큰 조회** | `python "C:\Users\USER\.jabi\notion_pre_gate.py" --mode check-all` |
 | **키워드 순위 수동 즉시 기록** | `python "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\collect_blog_stats.py" --days 7 --yesterday --check-ranks --sync-sheet` |
-| **원격 접속 (Tailscale)** | RDP: `100.80.31.90` · SSH: `ssh USER@100.80.31.90` |
+| **원격 접속 (Tailscale 주력 + SSH 우회)** | RDP: `100.73.170.12` (`ASUS_TUF_원격데스크톱_사운드포함.rdp`) · SSH 우회: `ssh USER@100.73.170.12` *(갤럭시북 IP: `100.104.118.1`)* |
+| **멀티 PC AI 공유 우체통** | `G:\내 드라이브\AI_Supercomputer\0_AI_Bridge\AGENT_INBOX.md` *(원격 먹통 시 게이밍 PC ⮀ 갤럭시북 비동기 작업 인계)* |
+| **갤럭시북 옵시디언 원클릭 세팅** | `G:\내 드라이브\AI_Supercomputer\갤럭시북_옵시디언_원클릭세팅.bat` *(열람 전용 15분 자동 Pull + 우체통 규칙 연동)* |
 
 ---
 

@@ -47,7 +47,8 @@ tags:
 - [[IMAGE_PROMPT_GUIDE|🎨 ComfyUI 이미지 프롬프트 가이드]]
 - [[LOW_QUALITY_RECOVERY_PLAYBOOK|🛡️ 네이버 블로그 저품질 복구 플레이북]]
 
-## 📜 5. AI Bridge 히스토리 로그
+## 📜 5. AI Bridge 히스토리 로그 & 멀티 PC 우체통
+- [[AGENT_INBOX|📬 멀티 PC AI 공유 우체통 (게이밍 PC ⮀ 갤럭시북)]]
 - [[HANDOFF]] · [[AUTO_CHANGELOG]] · [[TASK_HISTORY]] · [[ISSUE_LOG]]
 
 ---
