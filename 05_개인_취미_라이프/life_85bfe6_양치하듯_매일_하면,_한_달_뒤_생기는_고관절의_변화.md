@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "A (70~79)"
 quality_score: 73
 urgency: "🔥 즉시적용"
-updated: 2026-12-17
+updated: 2026-12-18
 tags:
   - 라이프보관
   - 스트레칭
