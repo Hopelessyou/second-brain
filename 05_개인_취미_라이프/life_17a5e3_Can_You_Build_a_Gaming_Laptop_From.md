@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "C (40~54)"
 quality_score: 54
 urgency: "🧊 장기교양"
-updated: 2026-12-18
+updated: 2026-12-19
 tags:
   - 라이프보관
   - 알리익스프레스
