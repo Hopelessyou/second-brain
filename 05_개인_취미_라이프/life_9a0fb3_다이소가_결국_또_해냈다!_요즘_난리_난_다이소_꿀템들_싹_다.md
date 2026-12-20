@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "B (55~69)"
 quality_score: 64
 urgency: "📌 참고보관"
-updated: 2026-12-20
+updated: 2026-12-21
 tags:
   - 라이프보관
   - 다이소
