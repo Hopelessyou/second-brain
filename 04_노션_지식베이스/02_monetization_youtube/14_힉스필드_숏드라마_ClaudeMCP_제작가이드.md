@@ -85,4 +85,4 @@ synced_at: "2026-12-12"
 - **소속 허브**: [[MOC_02_수익화_유튜브_블로그]] · [[개념_하네스_에이전트루프]] · [[개념_유튜브_쇼츠_영상자동화]]
 - [[24_안티그래비티_Qwen3TTS_쇼츠100퍼센트_자동화|캡컷 없이 유튜브 쇼츠 100% 자동화 (Antigravity · Qwen3-TTS · Higgsfield MCP)]]
 - [[33_1인_AI에이전트_MCP_사이드카_운영보안_비용표준|(보강 P2) 1인 AI 에이전트·MCP·사이드카 운영 안정성·보안 및 토큰 비용 최적화 표준 아키텍처]]
-- [[29_ChatGPT_Work_로컬에이전트_완벽가이드|ChatGPT Work 완벽 가이드, 세팅부터 자동화까지 이 영상 하나로 끝납니다]]
+- [[46_AI에이전트_입문아키텍처_영업리드보강_n8n_Python_MCP|AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent]]

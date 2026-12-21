@@ -104,3 +104,4 @@ synced_at: "2026-12-16"
 
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
 - **소속 허브**: [[MOC_01_AI에이전트_자동화]]
+- [[46_AI에이전트_입문아키텍처_영업리드보강_n8n_Python_MCP|AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent]]
