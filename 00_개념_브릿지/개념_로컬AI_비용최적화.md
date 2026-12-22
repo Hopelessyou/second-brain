@@ -9,7 +9,7 @@ tags:
 
 > 상위 허브: [[00_HOME_대시보드]] | RTX 4060/맥미니 로컬 추론, 파인튜닝, 클라우드↔로컬 라우팅으로 토큰 비용과 런웨이를 방어하는 교차 지식 허브.
 
-## 🔗 연결된 교차 지식 (23건)
+## 🔗 연결된 교차 지식 (26건)
 - `[01_ai_agents]` [[16_로컬AI_파인튜닝_AI직원_만들기|내 지식을 배우는 AI 직원 만들기 · 로컬 AI 파인튜닝 (시즌2 EP.3)]]
 - `[01_ai_agents]` [[17_로컬AI_음성복제_Qwen3_TTS|10초 녹음으로 내 목소리를 복제하는 음성 AI, 사용료 0원으로 만들기 · 로컬 AI]]
 - `[01_ai_agents]` [[21_앤트로픽_단일루프_통합_서브에이전트_최적화|Anthropic이 말하는 에이전트가 더 이상 필요 없는 이유 (지금 바로 확인하세요)]]
@@ -19,6 +19,8 @@ tags:
 - `[01_ai_agents]` [[41_로컬AI_내컴퓨터로_AI만들기_Ollama_LMStudio_아키텍처|로컬 AI · 내 컴퓨터로 AI 만들기 (llama.cpp · Ollama · LM Studio · RAG 아키텍처)]]
 - `[01_ai_agents]` [[43_AI비서_자비JABI_100퍼센트_자체구현_설계서|AI 비서 '자비(J.A.B.I)' 100% 기능 복제 + 내 자원 기반 자체 구현 설계서]]
 - `[01_ai_agents]` [[49_로컬AI_활용_전분야생태계_성능튜닝_ComputerUse_완벽가이드|로컬 AI 활용 완벽 가이드 — 전 분야 생태계·모델 추천·성능 튜닝·로컬 Computer Use]]
+- `[01_ai_agents]` [[51_제미나이4_NEON_2주실사용_안티그래비티_huddle_멀티에이전트|(시즌 4) 제미나이 NEON 2주 실사용 후기 + Antigravity CLI(agy) · huddle 멀티에이전트 가이드]]
+- `[01_ai_agents]` [[53_앤트로픽_하네스경량화_Unhobbling_CLAUDEmd_prompt_audit|Anthropic 하네스 경량화 (Unhobbling Agent Harnesses) — CLAUDE.md 80% 삭제·9대 안티패턴·prompt-audit]]
 - `[02_monetization_youtube]` [[08_AI_1인기업_자동화_비용최적화|2023년부터 직접 다 해본 AI 1인 기업 자동화 · THE FOUNDER EP.1]]
 - `[02_monetization_youtube]` [[09_역사다큐_모션그래픽_유튜브자동화|대본만 넣으면 역사 다큐 모션그래픽 자동 완성! 클로드·코덱스 유료 구독 없이 만드는 법 · 무료 배포]]
 - `[02_monetization_youtube]` [[22_구글플로우_Omni12_AI영상제작_투트랙수익화|구글 플로우 하나로 6억뷰 AI 영상 만드는 법 전부 공개 (무료 자료 제공) · #제미나이 #플로우 #ai영상제작]]
@@ -33,3 +35,4 @@ tags:
 - `[05_hardware_env]` [[14_맥미니_AI홈서버_가성비_원격연결|ai 홈서버 맥 미니]]
 - `[05_hardware_env]` [[18_로컬AI_메모리대역폭_Qwen4_맥북프로_RTX스파크_HBC|로컬 AI 메모리 대역폭 전쟁 — 맥북 프로·RTX 스파크 Qwen4-35B-A3B 실측 & 퀄컴 HBC]]
 - `[05_hardware_env]` [[20_원격홈서버_맥미니_N100_Tailscale_herdr_1인AI작업환경|노트북 하나로 집 서버 2대 굴리는 1인 개발자의 AI 작업환경 풀공개]]
+- `[05_hardware_env]` [[21_맥미니_로컬AI_MLX전영역_24시간자동화_B2B수익화_ROI설계|맥 미니 로컬 AI 활용·자동화·수익화 심층 설계 — Apple MLX 8대 영역 · 5층 무인 스택 · B2B ROI 손익분기]]

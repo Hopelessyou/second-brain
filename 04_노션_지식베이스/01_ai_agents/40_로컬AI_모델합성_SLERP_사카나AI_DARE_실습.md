@@ -13,9 +13,9 @@ tags:
   - "사카나AI"
   - "1인기업"
 url: "https://youtube.com/watch?v=jy4K3JcbmdI"
-importance: "A+ (80~89)"
-quality_score: 81
-quality_axes: "근거21/재현21/밀도20/지속19"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거20/재현20/밀도19/지속18"
 urgency: "📌 참고보관"
 quality_reason: "Sakana AI 진화적 모델 병합·DARE(99% Drop+1% Rescale) 논문 원리 및 무료 Google Colab SLERP 모델 머징·GGUF 변환 실습"
 synced_at: "2026-12-17"
@@ -23,7 +23,7 @@ synced_at: "2026-12-17"
 
 # 무료 AI 두뇌 2개를 합쳤더니 진화했습니다, AI 모델 합성 실습 (Sakana AI · DARE · SLERP)
 
-> ⭐ **정보 품질 평가**: 81점 · A+ (80~89) · 📌 참고보관 (근거21/재현21/밀도20/지속19) — Sakana AI 진화적 모델 병합·DARE(99% Drop+1% Rescale) 논문 원리 및 무료 Google Colab SLERP 모델 머징·GGUF 변환 실습
+> ⭐ **정보 품질 평가**: 77점 · A (70~79) · 📌 참고보관 (근거20/재현20/밀도19/지속18) — Sakana AI 진화적 모델 병합·DARE(99% Drop+1% Rescale) 논문 원리 및 무료 Google Colab SLERP 모델 머징·GGUF 변환 실습
 
 - **원본**: https://youtube.com/watch?v=jy4K3JcbmdI
 

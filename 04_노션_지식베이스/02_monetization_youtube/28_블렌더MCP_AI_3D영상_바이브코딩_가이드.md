@@ -13,9 +13,9 @@ tags:
   - "3D렌더링"
   - "자동화"
 url: "https://youtube.com/watch?v=d-WRGKllOKU"
-importance: "A+ (80~89)"
-quality_score: 81
-quality_axes: "근거20/재현20/밀도21/지속20"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거19/재현19/밀도20/지속19"
 urgency: "📌 참고보관"
 quality_reason: "확률형 AI 영상(높은 실패비·일관성 붕괴) 대비 Blender+MCP 코드(bpy) 기반 3D 세트장 100% 영속성·재렌더링 0원 야간 자율 개선 워크플로우"
 synced_at: "2026-12-17"
@@ -23,7 +23,7 @@ synced_at: "2026-12-17"
 
 # 바이브코딩으로 AI 3D 영상 만들기 | 오픈소스 블렌더(Blender) MCP 원리와 활용
 
-> ⭐ **정보 품질 평가**: 81점 · A+ (80~89) · 📌 참고보관 (근거20/재현20/밀도21/지속20) — 확률형 AI 영상(높은 실패비·일관성 붕괴) 대비 Blender+MCP 코드(bpy) 기반 3D 세트장 100% 영속성·재렌더링 0원 야간 자율 개선 워크플로우
+> ⭐ **정보 품질 평가**: 77점 · A (70~79) · 📌 참고보관 (근거19/재현19/밀도20/지속19) — 확률형 AI 영상(높은 실패비·일관성 붕괴) 대비 Blender+MCP 코드(bpy) 기반 3D 세트장 100% 영속성·재렌더링 0원 야간 자율 개선 워크플로우
 
 - **원본**: https://youtube.com/watch?v=d-WRGKllOKU
 

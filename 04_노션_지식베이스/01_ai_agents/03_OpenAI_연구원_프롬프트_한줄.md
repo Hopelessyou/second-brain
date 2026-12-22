@@ -13,9 +13,9 @@ tags:
   - "코딩"
   - "학습법"
 url: "https://youtube.com/watch?v=xyTPUdJhxLM"
-importance: "A+ (80~89)"
-quality_score: 82
-quality_axes: "근거18/재현21/밀도21/지속22"
+importance: "A (70~79)"
+quality_score: 78
+quality_axes: "근거17/재현20/밀도20/지속21"
 urgency: "🔥 즉시적용"
 quality_reason: "분량은 짧으나 소크라테스식 튜터링 프롬프트 원칙의 즉시 적용성과 지속 가치가 높음"
 synced_at: "2026-11-11"

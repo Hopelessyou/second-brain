@@ -13,9 +13,9 @@ tags:
   - "노트북LM"
   - "AI스튜디오"
 url: "https://youtube.com/watch?v=qFa8jtYixoU"
-importance: "A+ (80~89)"
-quality_score: 82
-quality_axes: "근거20/재현22/밀도20/지속20"
+importance: "A (70~79)"
+quality_score: 78
+quality_axes: "근거19/재현21/밀도19/지속19"
 urgency: "📌 참고보관"
 quality_reason: "NotebookLM 3단계 니치 타겟팅·경쟁앱 1점 리뷰 분석 → Google Stitch UI → AI Studio 무료 배포 0원 음성 AI MVP 22분 풀 워크플로우"
 synced_at: "2026-12-17"
@@ -23,7 +23,7 @@ synced_at: "2026-12-17"
 
 # 발음 채점 음성 AI 서비스 0원 구축 22분 워크플로우 (노트북LM · 스티치 · AI 스튜디오)
 
-> ⭐ **정보 품질 평가**: 82점 · A+ (80~89) · 📌 참고보관 (근거20/재현22/밀도20/지속20) — NotebookLM 3단계 니치 타겟팅·경쟁앱 1점 리뷰 분석 → Google Stitch UI → AI Studio 무료 배포 0원 음성 AI MVP 22분 풀 워크플로우
+> ⭐ **정보 품질 평가**: 78점 · A (70~79) · 📌 참고보관 (근거19/재현21/밀도19/지속19) — NotebookLM 3단계 니치 타겟팅·경쟁앱 1점 리뷰 분석 → Google Stitch UI → AI Studio 무료 배포 0원 음성 AI MVP 22분 풀 워크플로우
 
 - **원본**: https://youtube.com/watch?v=qFa8jtYixoU
 

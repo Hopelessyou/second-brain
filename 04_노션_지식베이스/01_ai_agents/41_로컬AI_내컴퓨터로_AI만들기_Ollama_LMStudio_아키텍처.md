@@ -14,9 +14,9 @@ tags:
   - "오픈소스AI"
   - "RAG"
 url: "https://youtube.com/playlist?list=PLH53NpJ2Lz_E"
-importance: "A+ (80~89)"
-quality_score: 80
-quality_axes: "근거21/재현20/밀도19/지속20"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거20/재현19/밀도19/지속19"
 urgency: "📌 참고보관"
 quality_reason: "CONNECT AI LAB 로컬 AI 정석 스택(llama.cpp·Ollama·LM Studio·Open WebUI·AnythingLLM) 비교표 및 VRAM별 Q4_K_M 구동 한계 가이드"
 synced_at: "2026-12-17"
@@ -24,7 +24,7 @@ synced_at: "2026-12-17"
 
 # 로컬 AI · 내 컴퓨터로 AI 만들기 (llama.cpp · Ollama · LM Studio · RAG 아키텍처)
 
-> ⭐ **정보 품질 평가**: 80점 · A+ (80~89) · 📌 참고보관 (근거21/재현20/밀도19/지속20) — CONNECT AI LAB 로컬 AI 정석 스택(llama.cpp·Ollama·LM Studio·Open WebUI·AnythingLLM) 비교표 및 VRAM별 Q4_K_M 구동 한계 가이드
+> ⭐ **정보 품질 평가**: 77점 · A (70~79) · 📌 참고보관 (근거20/재현19/밀도19/지속19) — CONNECT AI LAB 로컬 AI 정석 스택(llama.cpp·Ollama·LM Studio·Open WebUI·AnythingLLM) 비교표 및 VRAM별 Q4_K_M 구동 한계 가이드
 
 - **원본**: https://youtube.com/playlist?list=PLH53NpJ2Lz_E
 

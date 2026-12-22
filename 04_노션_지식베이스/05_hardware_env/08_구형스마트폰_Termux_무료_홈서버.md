@@ -16,9 +16,9 @@ tags:
   - "WebDAV"
   - "비용최적화"
 url: "https://youtube.com/watch?v=op-mzgyhGAU"
-importance: "A+ (80~89)"
-quality_score: 81
-quality_axes: "근거20/재현22/밀도20/지속19"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거19/재현21/밀도19/지속18"
 urgency: "📌 참고보관"
 quality_reason: "Termux+Jellyfin+Syncthing+Tailscale 0원 홈서버 명령어·구성표가 탄탄함"
 synced_at: "2026-12-05"
@@ -109,4 +109,4 @@ rclone mount homeserver: X: --vfs-cache-mode writes
 - **소속 허브**: [[MOC_05_하드웨어_로컬AI환경]] · [[개념_로컬AI_비용최적화]]
 - [[14_맥미니_AI홈서버_가성비_원격연결|ai 홈서버 맥 미니]]
 - [[20_원격홈서버_맥미니_N100_Tailscale_herdr_1인AI작업환경|노트북 하나로 집 서버 2대 굴리는 1인 개발자의 AI 작업환경 풀공개]]
-- [[08_AI_1인기업_자동화_비용최적화|2023년부터 직접 다 해본 AI 1인 기업 자동화 · THE FOUNDER EP.1]]
+- [[21_맥미니_로컬AI_MLX전영역_24시간자동화_B2B수익화_ROI설계|맥 미니 로컬 AI 활용·자동화·수익화 심층 설계 — Apple MLX 8대 영역 · 5층 무인 스택 · B2B ROI 손익분기]]

@@ -12,9 +12,9 @@ tags:
   - "논문리뷰"
   - "CoPE"
 url: "https://youtube.com/watch?v=-be0Awp7a_0"
-importance: "A+ (80~89)"
-quality_score: 81
-quality_axes: "근거23/재현17/밀도21/지속20"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거22/재현15/밀도21/지속19"
 urgency: "🧊 장기교양"
 quality_reason: "ICLR 2027 CoPE 논문(성공 궤적 다중 스텝 행동 예측·그룹 정규화) 수식·벤치마크(2배 효율·tau2 한계) 및 Lookahead Action Planning 하네스 이식"
 synced_at: "2026-12-17"
@@ -22,7 +22,7 @@ synced_at: "2026-12-17"
 
 # 다음 화면 대신 다음 행동을 예측했더니 AI 에이전트 학습 최대 2배 효율 | CoPE 논문 리뷰
 
-> ⭐ **정보 품질 평가**: 81점 · A+ (80~89) · 🧊 장기교양 (근거23/재현17/밀도21/지속20) — ICLR 2027 CoPE 논문(성공 궤적 다중 스텝 행동 예측·그룹 정규화) 수식·벤치마크(2배 효율·tau2 한계) 및 Lookahead Action Planning 하네스 이식
+> ⭐ **정보 품질 평가**: 77점 · A (70~79) · 🧊 장기교양 (근거22/재현15/밀도21/지속19) — ICLR 2027 CoPE 논문(성공 궤적 다중 스텝 행동 예측·그룹 정규화) 수식·벤치마크(2배 효율·tau2 한계) 및 Lookahead Action Planning 하네스 이식
 
 - **원본**: https://youtube.com/watch?v=-be0Awp7a_0
 

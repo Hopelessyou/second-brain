@@ -153,5 +153,5 @@ flowchart TB
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
 - **소속 허브**: [[MOC_01_AI에이전트_자동화]] · [[개념_로컬AI_비용최적화]] · [[개념_하네스_에이전트루프]]
 - [[25_Skills_over_MCP_아키텍처_표준|MCP 그만좀 죽여주세요. 업글되어 돌아 왔다. - Skills over MCP 파헤치기]]
+- [[53_앤트로픽_하네스경량화_Unhobbling_CLAUDEmd_prompt_audit|Anthropic 하네스 경량화 (Unhobbling Agent Harnesses) — CLAUDE.md 80% 삭제·9대 안티패턴·prompt-audit]]
 - [[21_앤트로픽_단일루프_통합_서브에이전트_최적화|Anthropic이 말하는 에이전트가 더 이상 필요 없는 이유 (지금 바로 확인하세요)]]
-- [[08_AI_1인기업_자동화_비용최적화|2023년부터 직접 다 해본 AI 1인 기업 자동화 · THE FOUNDER EP.1]]

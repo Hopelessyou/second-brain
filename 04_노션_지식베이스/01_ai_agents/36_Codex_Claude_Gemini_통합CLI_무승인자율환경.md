@@ -15,9 +15,9 @@ tags:
   - "Codex"
   - "하네스엔지니어링"
 url: "https://youtube.com/watch?v=bSpwsDM5pqo"
-importance: "A+ (80~89)"
-quality_score: 80
-quality_axes: "근거19/재현22/밀도20/지속19"
+importance: "A (70~79)"
+quality_score: 77
+quality_axes: "근거18/재현21/밀도19/지속19"
 urgency: "🔥 즉시적용"
 quality_reason: "agy·claude·codex 3대 CLI 통합 설치·OAuth·무승인 실행 플래그 및 도구 자가개발 하네스 입문 가이드"
 synced_at: "2026-12-16"
@@ -25,7 +25,7 @@ synced_at: "2026-12-16"
 
 # AI 에이전트 만들기 1단계 | Codex·Claude·Gemini를 하나의 환경에서 쓰는 법
 
-> ⭐ **정보 품질 평가**: 80점 · A+ (80~89) · 🔥 즉시적용 (근거19/재현22/밀도20/지속19) — agy·claude·codex 3대 CLI 통합 설치·OAuth·무승인 실행 플래그 및 도구 자가개발 하네스 입문 가이드
+> ⭐ **정보 품질 평가**: 77점 · A (70~79) · 🔥 즉시적용 (근거18/재현21/밀도19/지속19) — agy·claude·codex 3대 CLI 통합 설치·OAuth·무승인 실행 플래그 및 도구 자가개발 하네스 입문 가이드
 
 - **원본**: https://youtube.com/watch?v=bSpwsDM5pqo
 

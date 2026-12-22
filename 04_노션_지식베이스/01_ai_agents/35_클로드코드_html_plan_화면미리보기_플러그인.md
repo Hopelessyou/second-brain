@@ -13,9 +13,9 @@ tags:
   - "플러그인"
   - "생산성"
 url: "https://youtube.com/watch?v=YpI2FFqQKa4"
-importance: "A+ (80~89)"
-quality_score: 80
-quality_axes: "근거20/재현22/밀도19/지속19"
+importance: "A (70~79)"
+quality_score: 76
+quality_axes: "근거19/재현21/밀도18/지속18"
 urgency: "🔥 즉시적용"
 quality_reason: "Anthropic 공식 커뮤니티 플러그인 html-plan 설치·실행법과 3단 계층 노출/미응답 구현 금지 규칙"
 synced_at: "2026-12-16"
@@ -23,7 +23,7 @@ synced_at: "2026-12-16"
 
 # 글자로 된 계획은 이제 그만! Claude Code 화면 미리보기 플러그인
 
-> ⭐ **정보 품질 평가**: 80점 · A+ (80~89) · 🔥 즉시적용 (근거20/재현22/밀도19/지속19) — Anthropic 공식 커뮤니티 플러그인 html-plan 설치·실행법과 3단 계층 노출/미응답 구현 금지 규칙
+> ⭐ **정보 품질 평가**: 76점 · A (70~79) · 🔥 즉시적용 (근거19/재현21/밀도18/지속18) — Anthropic 공식 커뮤니티 플러그인 html-plan 설치·실행법과 3단 계층 노출/미응답 구현 금지 규칙
 
 - **원본**: https://youtube.com/watch?v=YpI2FFqQKa4
 

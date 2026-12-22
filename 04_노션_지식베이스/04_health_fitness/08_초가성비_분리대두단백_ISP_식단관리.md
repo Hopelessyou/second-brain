@@ -15,9 +15,9 @@ tags:
   - "건강관리"
   - "비용최적화"
 url: "https://youtube.com/watch?v=NaMbLbnkiFw"
-importance: "A+ (80~89)"
-quality_score: 80
-quality_axes: "근거22/재현22/밀도19/지속17"
+importance: "A (70~79)"
+quality_score: 76
+quality_axes: "근거21/재현21/밀도18/지속16"
 urgency: "🔥 즉시적용"
 quality_reason: "20g당 157원 실측 원가·원료 출처(FDA 그린리스트) 검증이 탄탄한 식단 비용 최적화"
 synced_at: "2026-12-05"
