@@ -13,6 +13,18 @@ tags:
 
 ---
 
+## [2026-12-23 03:47] PC: DESKTOP-SS8RHFH
+- **프로젝트**: `G:\내 드라이브\nova-assistant` (Phase 4: **Nova Dojo** 2층 부품 바인더 · 배치 수련장 · 네이버 1~10위 SERP 분석기 · Stitch 웹 UI)
+- **완료**:
+  - `dojo/` 패키지(`store.py`, `golden.py`, `engine.py`, `packs_catalog.py`, `naver_analyzer.py`, `dojo_ui.html`) 신설: Google Drive 안전한 불변 JSON 스냅샷·무손실 롤백, `공통+분야팩` 2층 동적 로딩(1회 1,500t 상한), 6대 실무 직무(`resources`, `career_edu`[국비지원·다직종], `video`, `blog`, `finance`, `ops_support`) 로컬 `qwen2.5:7b` 전면 실측 검증 완료 (`tests/test_dojo.py` 5/5 통과, `distill_logs.jsonl` `53/300건` 축적).
+  - Stitch로 `:8766/dojo` 웹 관제실 전면 리디자인(좌측 사이드바·4 KPI·4탭·취소선 없는 2열 Diff·빠른 롤백 바), 텔레그램 `/dojo` 및 `/dojo naver <키워드>` 연동, `notion_pre_gate.py` 팩 자동 로드 연동, 옵시디언(`NOVA_SYSTEM_GUIDE.md` · `NOVA_UPGRADE_LOG.md`) 반영 완료.
+- **주의/보류**: `career_edu`는 `v002` 적용 완료, 나머지 5개 직무의 신규 2층 카드팩은 `:8766/dojo` 승인 대기(`staging`) 상태. 일반 텔레그램 채팅(`llm.py`) 자동 바인더 주입은 차기 백로그.
+- **다음 할 일**:
+  1. `http://127.0.0.1:8766/dojo`에서 5개 직무 승인 대기 후보안 검토 후 승인(`v002`/`v003` 적용)
+  2. 필요 시 일반 텔레그램 채팅(`llm.py`)에도 6대 직무 Dojo 바인더 자동 연동
+
+---
+
 ## [2026-12-15 21:13] PC: HAGAL
 - **프로젝트**: `03_Second_Brain/개인_프로필` (여유자금 500만 원 반영 및 12/15 기준 신규 취업·훈련 일정 수립)
 - **완료**: [현재_상황_및_목표_분석.md](file:///G:/내%20드라이브/AI_Supercomputer/03_Second_Brain/개인_프로필/현재_상황_및_목표_분석.md), [국비지원_취업_분석_정리.md](file:///G:/내%20드라이브/AI_Supercomputer/03_Second_Brain/개인_프로필/국비지원_취업_분석_정리.md)에 서울 집 정산·대출 완납(4,763만 원) 후 **여유자금 500만 원** 확보 상태를 반영하고, `2026-12-15` 기준 5단계 신규 취업·훈련 일정(12/16~20 고용24 신청·학원 문의 → 대기기 소방 2급 5일 취득 → 1~2월 입과 → 2~6월 공조냉동 수료·전기 필기 → 7~9월 취업·전기 실기)으로 전면 재편

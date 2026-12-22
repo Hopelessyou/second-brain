@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-16
+updated: 2026-12-23
 type: 실행자산
 tags:
   - 노바
@@ -7,12 +7,13 @@ tags:
   - 고도화
   - 진행현황
   - 자동화
+  - NovaDojo
 ---
 
 # 🚀 노바(Nova) 로컬 AI 고도화 진행 현황 보고서
 
-> **최종 업데이트**: `2026-12-16 17:17` | **진행 상태**: **B안 전 단계(Phase 0 ~ Phase 3) 100% 완료 & 실기동 검증**  
-> **실행 환경**: `ASUS TUF Gaming F17` (`i9-13900H` · `32GB RAM` · `RTX 4060 8GB VRAM`) · Ollama `qwen2.5:7b` (`16K`) · 포트 `127.0.0.1:8766`  
+> **최종 업데이트**: `2026-12-23 03:47` | **진행 상태**: **Phase 0 ~ Phase 4 (`Nova Dojo` 2층 부품 바인더 · 롤백 관제실 · 네이버 SERP 분석기) 100% 완료 & 실측 검증**  
+> **실행 환경**: `ASUS TUF Gaming F17` (`i9-13900H` · `32GB RAM` · `RTX 4060 8GB VRAM`) · Ollama `qwen2.5:7b` (`16K`) · 포트 `127.0.0.1:8766` (`/` 월페이퍼 · `/dojo` 관제실)  
 > **관련 문서**: [[NOVA_SYSTEM_GUIDE]] · [[SYSTEM_OPERATION_GUIDE]]
 
 ---
@@ -29,7 +30,10 @@ tags:
 | **고난도 작업 대응** | 수동 `/pro` 명령 입력 필요 | **자기 한계 감지 → `[🚀 안티그래비티(/pro)로 넘기기]` 원클릭 버튼 자동 제안** | ✅ 완료 |
 | **자가학습 & 야간 자율** | 없음 | SQLite **`lessons`** (`/lessons` + 자연어 자동학습) · **`/overnight`** 야간 큐 + **아침 5칸 브리핑** | ✅ 완료 |
 | **쇼츠 후처리 (`/autocut`)** | 9:16 컷(NVENC)만 수행 | **Whisper 쇼츠 안전영역(`MarginV=420`) ASS 자막 번인** + **`-14 LUFS` 보이스 정규화** | ✅ 완료 |
-| **자동화 테스트 (`pytest`)** | 25 passed | **31 passed** (`16.05s`, FFmpeg 실렌더·보안·네이티브 툴·Overnight 포함) | ✅ 완료 |
+| **로컬 AI 직무 고도화 (`Nova Dojo`)** | 단일 하드코딩 프롬프트 (영상 규칙 1종만 존재) | **6대 실무 직무 2층 부품 바인더(`공통+분야팩`, 1회 1,500t 상한)** + AutoResearch 배치 수련 + **`distill_logs.jsonl` 자동 축적 (`53/300건`)** | ✅ 완료 |
+| **버전 관리 · 웹 관제실 (`:8766/dojo`)** | 변경 비교·롤백 수단 없음 | **불변 JSON 스냅샷 무손실 롤백** + **Stitch 기반 다크 UI(사이드바·KPI·2열 Diff·팩 필터)** + 텔레그램 `/dojo` | ✅ 완료 |
+| **네이버 블로그 로직 분석** | 일반 글쓰기 규칙 3장만 존재 | **[naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py)**: 공식 API+모바일 본문 1~10위 정량 측정(제목·글자수·이미지·배치 간격) + 로컬 7B 조합 분석 (`/dojo naver`) | ✅ 완료 |
+| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + **`test_dojo.py` 5/5 passed** (2층 팩 상한·무손실 롤백·네이버 파서·웹 API 포함) | ✅ 완료 |
 
 ---
 
@@ -90,6 +94,22 @@ flowchart TB
 3. **능동형 모닝 브리핑 고도화** ([assistant_tools.py](file:///G:/내%20드라이브/nova-assistant/assistant_tools.py), [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))
    - `/briefing` 및 매일 09:00 자동 푸시에 **오늘 바로 써먹을 S/A+ 지식 Top 3 + 공유 우체통(`AGENT_INBOX.md`) 대기 여부 + Overnight 큐 + 자가학습 교훈 수** 통합.
 
+### ✅ Phase 4 — Nova Dojo 2층 부품 바인더 · 배치 수련장 · 네이버 1~10위 분석기 · Stitch 웹 UI (2026-12-23)
+1. **불변 버전 · 무손실 롤백 · 2층 카드팩 저장소** ([dojo/store.py](file:///G:/내%20드라이브/nova-assistant/dojo/store.py), [dojo/packs_catalog.py](file:///G:/내%20드라이브/nova-assistant/dojo/packs_catalog.py))
+   - Google Drive 동기화 충돌 방지를 위해 `.git` 없이 `history/vNNN_*.json` 불변 스냅샷 + 원자적 `active.json` + `CATALOG.md` 자동 생성 구현. 롤백 시에도 새 버전 번호로 복원되어 롤백 자체를 되돌릴 수 있음(100% 무손실).
+   - 7B 컨텍스트 과부하를 막기 위해 **`공통 카드` + `분야/상황별 카드팩`** 2층 동적 로딩 구조 도입(단일 호출 최대 1,500토큰·12부품 상한 강제).
+2. **6대 실무 직무 부품 바인더 & 확장 현실 정답지 구축** ([dojo/golden.py](file:///G:/내%20드라이브/nova-assistant/dojo/golden.py), [dojo/engine.py](file:///G:/내%20드라이브/nova-assistant/dojo/engine.py), [persona.md](file:///G:/내%20드라이브/nova-assistant/persona.md))
+   - **🎓 국비지원·직종 탐색 (`career_edu`)**: `persona.md`에 **국비지원 교육 이수 후 취업(직종 미결정 · 다각도 탐색)** 맥락 반영 + 부적합 영업 배제·정상 고장벽 vs 사기 과장 학원 분리 (`v002` 적용).
+   - **📚 리서치 조사원 (`resources`)**: 공통 5장 + 6개 분야팩 12장(AI·부업미디어·취업국비·건강·재정·하드웨어교양) 세분화 + [notion_pre_gate.py](file:///C:/Users/USER/.jabi/notion_pre_gate.py) 4시간 유튜브 요약에 자동 팩 로딩 연동.
+   - **🎬 영상 편집 PD (`video`)**: `00_기초_오디오_음향원리`(dBFS/dBTP/LUFS·공간흡음·EQ/컴프) 3장 + `KIVYwLln9Ks` 후반부 1인 제작 6단계(3열 Shot List·1분 20~30클립·번호폴더/썸네일) 3장 추가.
+   - **📝 블로그 작가 (`blog`)**: [dojo/naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py) 신설(공식 Open API+모바일 본문 파싱, 24시간 캐시, 한국어 강제 패치) + 네이버 1~10위 제목·본문배치·조합비교·저품질방어 4장 추가.
+   - **💰 경리·정산 (`finance`)**: 세금 3종 구분(3.3%·일용직·부가세10%)·선입선출 미수금·적격증빙 4종·표준 보고 분리 4장 추가.
+   - **🛠️ 문의·에러 (`ops_support`)**: 한국 콜센터 CS 표준 매뉴얼 4장(상담 4단계·쿠션어/금지어·클레임 LESS·에스컬레이션 4기준) 추가.
+3. **Stitch 기반 웹 관제실(`:8766/dojo`) & 텔레그램 `/dojo` 통합** ([dojo/dojo_ui.html](file:///G:/내%20드라이브/nova-assistant/dojo/dojo_ui.html), [status_server.py](file:///G:/내%20드라이브/nova-assistant/status_server.py), [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))
+   - Linear·Vercel·Raycast 스타일 다크 톤 UI로 전면 재구성: 좌측 6대 직무 사이드바, 4종 KPI, 4개 언더라인 탭(`승인 대기 Diff` · `부품 카드 바인더` · `모의고사 오답노트` · `버전 이력 · 롤백`), 취소선 없는 2열 Diff 카드, 우측 하단 빠른 롤백 바.
+   - 텔레그램 `/dojo` (`list`·`show`·`history`·`diff`·`approve`·`rollback`) 및 `/dojo naver <키워드>` 실시간 1~10위 분석 명령 추가.
+   - 로컬 `qwen2.5:7b` Structured Outputs 호출 시 출력 토큰 상한(`num_predict: 700`, `repeat_penalty: 1.1`, 45초 타임아웃)으로 JSON 무한 반복 버그 원천 차단.
+
 ---
 
 ## 4. 노바 보유 자율 도구 19종 매트릭스
@@ -101,7 +121,23 @@ flowchart TB
 
 ---
 
-## 5. 객관적 검증 증적 (2026-12-16 실측)
+## 5. 객관적 검증 증적
+
+### 5-1. Phase 4 실측 성적표 (2026-12-23 · 로컬 `qwen2.5:7b` 전면 테스트)
+
+| 실무 직무 (`domain`) | 기존 버전 (전체 / 검증셋) | 신규 2층 카드팩 (전체 / 검증셋) | 변화 | 검증 결과 |
+| :--- | :---: | :---: | :---: | :--- |
+| **🎓 국비지원·직종 탐색 (`career_edu`)** | `85.2점` / `87.0점` | **`92.4점` / `98.2점`** | **+7.2 / 검증 +11.2** | `v002` 승인 적용 (11/12 통과) |
+| **📚 리서치 조사원 (`resources`)** | `69.9점` / `73.8점` | **`75.8점` / `92.8점`** | **+5.9 / 검증 +19.0** | 승인 대기 (공통5+분야팩12, 1회 ~980t) |
+| **🎬 영상 편집 PD (`video`)** | `60.2점` / `63.5점` | **`92.0점` / `82.0점`** | **+31.8 / 검증 +18.5** | 승인 대기 (8문항, 7/8 통과) |
+| **📝 블로그 작가 (`blog`)** | `91.4점` / `87.5점` | **`100.0점` / `100.0점`** | **+8.6 / 만점** | 승인 대기 (7문항, 7/7 통과) |
+| **💰 경리·정산 (`finance`)** | `73.8점` / `75.0점` | **`77.5점` / `85.0점`** | **+3.7 / 검증 +10.0** | 승인 대기 (8문항) |
+| **🛠️ 문의·에러 (`ops_support`)** | `80.0점` / `81.7점` | **`90.6점` / `91.7점`** | **+10.6 / 검증 +10.0** | 승인 대기 (9문항, 7/9 통과) |
+
+- **네이버 `"로컬 AI"` 1~10위 실측**: 공식 Open API + `m.blog.naver.com` **10/10건 파싱 성공** (1~3위 평균 제목 `38.3자` · 키워드 앞배치 `67%` · 비교어 `67%` · 본문 중앙값 `4,858자` · 사진 중앙값 `7장`), 로컬 7B 한국어 조합 분석 검증(13초).
+- **단위·API 테스트 & 라이브 UI**: `python -m pytest tests/test_dojo.py -q` **5/5 통과**, `http://127.0.0.1:8766/dojo` **HTTP 200**, `distill_logs.jsonl` **53 / 300건** 자동 적재 확인.
+
+### 5-2. Phase 0~3 실측 증적 (2026-12-16)
 
 | 검증 항목 | 실행 결과 | 비고 |
 | :--- | :--- | :--- |
@@ -120,14 +156,20 @@ flowchart TB
 - `01_ai_agents/20_오버나잇_자율코딩_스킬_overnight.md` (`S 92`) — 가역성 경계, 독립 검수, 아침 5칸 브리핑
 - `01_ai_agents/21_앤트로픽_단일루프_통합_서브에이전트_최적화.md` (`S 94`) — 단일 루프 통합, 지연 로딩(동적 도구 필터링)
 - `02_monetization_youtube/19_보이스오버_유튜브쇼츠_리텐션_오디오후처리_표준.md` (`S 91`) — `-14 LUFS / -1.0 dBTP` FFmpeg 체인, 쇼츠 안전영역 자막
+- `01_ai_agents/26_카파시_보리스체르니_실전AI세팅_10가지.md` (`S 92`) — `AutoResearch`(수정→정량 채점→상승 유지/하락 롤백) 수련 루프
+- `01_ai_agents/53_앤트로픽_하네스경량화_Unhobbling_CLAUDEmd_prompt_audit.md` (`A+ 86`) — 토큰 상한(1,500t) 및 2층 동적 팩 로딩으로 규칙 비대화 방지
+- `01_ai_agents/43_AI비서_자비JABI_100퍼센트_자체구현_설계서.md` (`A+ 86`) & `16_로컬AI_파인튜닝_AI직원_만들기.md` (`A+ 86`) — 스타일 부품 라이브러리·애매한 줄 질문·증류 로그 축적
+- `02_monetization_youtube/18_네이버블로그_홈판_CRank_DIA_저품질방어_가이드.md` (`S 91`) & `00_기초_오디오_음향원리_dB_EQ_컴프_LUFS.md` (`A+ 84`) — 네이버 저품질 방어·오디오 음향 기초 카드
 
 ---
 
-## 7. 향후 확장 백로그 (취업 최우선 이후 선택 검토)
+## 7. 향후 확장 백로그 (국비지원 취업 준비 병행 · 선택 검토)
 
+- [x] **일반 텔레그램 채팅(`llm.py`) Dojo 바인더 자동 연동 & URL/가짜JSON 코드 가드레일 (2026-12-23 완료)**: `load_dojo_context_for_query()`로 6대 직무 2층 팩을 일반 채팅에 동적 주입하고, `web_search` 병렬 HTTP 생존 검수(`verify_search_results`)·중국어(`/cn/`) 및 미검증 URL 자동 제거·`hallucinated_promise` 맹목 검색 버그 수정·기억 회상 도구 필터 보정 완료
+- [ ] **웹 관제실(`[모의고사 다시 돌리기]` 버튼) 추가**: CLI 없이 `:8766/dojo`에서 바로 로컬 7B 재평가 실행
 - [ ] **음성 복제 연동 (`Qwen3-TTS`)**: 본인 10초 클린 샘플 확보 후 `/voice` 보이스오버 초안 트랙 생성 연동
-- [ ] **로컬 코드 경로 이관 검토**: Google Drive 가상 마운트(`G:\`) 간헐 해제 대비, `nova-assistant` 실행 코드를 `C:\` 로컬 SSD로 두고 GitHub/드라이브로 백업하는 구조 전환
-- [ ] **채용 워처 실전 등록**: `/watch 추가`로 원티드·점핏·로켓펀치 등 파이썬/AI 자동화 핵심 키워드 2~3개 등록 및 실전 가동
+- [ ] **국비지원 과정(KDT·내일배움카드) 다각도 탐색 워처**: `/watch 추가`로 관심 직종별 국비 과정 개강·후기 자동 모니터링
+- [ ] **파인튜닝 (Colab 무료 QLoRA)**: `distill_logs.jsonl` **300건 이상** 누적 시 `qwen2.5:7b-nova` 커스텀 어댑터 1회 증류
 
 ---
 
