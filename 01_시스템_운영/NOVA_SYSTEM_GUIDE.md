@@ -146,6 +146,7 @@ flowchart TD
 | `/dojo` | Nova Dojo 6대 직무 바인더 현황 조회 (`list` · `show` · `history` · `diff` · `approve` · `rollback`) |
 | `/dojo naver <키워드>` | 네이버 블로그 상위 1~10위 제목·글자수·이미지 배치 실측 + 로컬 7B 조합 분석 |
 | `/pro <요청>` | 고난도 리서치·코드 작업을 Antigravity에 즉시 원격 위임 |
+| `/improve` (`/fix`) | 최근 대화를 로컬 AI가 자체 진단 → 문제점·원문을 Antigravity에 전달해 개선 요청 (`바로`·`미리보기` 지원) |
 | `/overnight [지금] <목표>` | 가역 경계(`drafts/`) 내 무인 야간 작업 예약 및 5칸 브리핑 |
 | `/lessons [추가\|삭제]` | 자가학습 영구 교훈 메모리 관리 |
 | `/todo` | 할일/마감 관리 (`/todo 추가 제목 \| 마감일 \| 분류`, `/todo 완료 번호`) |
