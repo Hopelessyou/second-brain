@@ -1,51 +1,43 @@
 filters:
   and:
-    - 'file.ext == "md"'
+    - file.ext == "md"
     - or:
-        - 'file.inFolder("04_노션_지식베이스")'
-        - 'file.inFolder("05_개인_취미_라이프")'
-
+        - file.inFolder("04_노션_지식베이스")
+        - file.inFolder("05_개인_취미_라이프")
 formulas:
-  tier_group: 'if(quality_score >= 90, "1. 🏆 S (90+)", if(quality_score >= 80, "2. ⭐ A+ (80~89)", if(quality_score >= 70, "3. ✅ A (70~79)", if(quality_score >= 55, "4. 📌 B (55~69)", "5. 🧹 C~D (<55)"))))'
-  domain_label: 'if(file.inFolder("04_노션_지식베이스/06_career_job"), "06 🎯 취업·커리어", if(file.inFolder("04_노션_지식베이스/01_ai_agents"), "01 🤖 AI 에이전트", if(file.inFolder("04_노션_지식베이스/02_monetization_youtube"), "02 💰 유튜브·블로그·수익화", if(file.inFolder("04_노션_지식베이스/03_learning_mindset"), "03 🧠 학습·메타인지", if(file.inFolder("04_노션_지식베이스/04_health_fitness"), "04 💪 건강·운동·식단", if(file.inFolder("04_노션_지식베이스/05_hardware_env"), "05 🖥️ 하드웨어·환경", "07 🌿 라이프보관"))))))'
-
+  tier_group: if(quality_score >= 90, "1. 🏆 S (90+)", if(quality_score >= 80, "2. ⭐ A+ (80~89)", if(quality_score >= 70, "3. ✅ A (70~79)", if(quality_score >= 55, "4. 📌 B (55~69)", "5. 🧹 C~D (<55)"))))
+  domain_label: if(file.inFolder("04_노션_지식베이스/06_career_job"), "06 🎯 취업·커리어", if(file.inFolder("04_노션_지식베이스/01_ai_agents"), "01 🤖 AI 에이전트", if(file.inFolder("04_노션_지식베이스/02_monetization_youtube"), "02 💰 유튜브·블로그·수익화", if(file.inFolder("04_노션_지식베이스/03_learning_mindset"), "03 🧠 학습·메타인지", if(file.inFolder("04_노션_지식베이스/04_health_fitness"), "04 💪 건강·운동·식단", if(file.inFolder("04_노션_지식베이스/05_hardware_env"), "05 🖥️ 하드웨어·환경", "07 🌿 라이프보관"))))))
 properties:
   file.name:
-    displayName: "문서"
+    displayName: 문서
   formula.domain_label:
-    displayName: "도메인"
+    displayName: 도메인
   formula.tier_group:
-    displayName: "등급 구간"
+    displayName: 등급 구간
   note.title:
-    displayName: "제목"
+    displayName: 제목
   note.quality_score:
-    displayName: "품질점수"
+    displayName: 품질점수
   note.importance:
-    displayName: "등급"
+    displayName: 등급
   note.urgency:
-    displayName: "시급도"
+    displayName: 시급도
   note.quality_axes:
-    displayName: "4축 세부"
+    displayName: 4축 세부
   note.areas:
-    displayName: "영역"
+    displayName: 영역
   note.tags:
-    displayName: "태그"
+    displayName: 태그
   note.synced_at:
-    displayName: "동기화일"
-
+    displayName: 동기화일
 views:
   - type: table
-    name: "🔥 즉시적용 플레이북 (80+)"
+    name: 🔥 즉시적용 플레이북 (80+)
     filters:
       and:
-        - 'file.inFolder("04_노션_지식베이스")'
-        - 'urgency == "🔥 즉시적용"'
-        - 'quality_score >= 80'
-    sort:
-      - property: quality_score
-        direction: DESC
-      - property: file.name
-        direction: ASC
+        - file.inFolder("04_노션_지식베이스")
+        - urgency == "🔥 즉시적용"
+        - quality_score >= 80
     order:
       - file.name
       - formula.domain_label
@@ -54,22 +46,21 @@ views:
       - quality_axes
       - tags
       - synced_at
-    summaries:
-      quality_score: Average
-
-  - type: table
-    name: "🎯 취업·커리어 집중"
-    filters:
-      and:
-        - 'file.inFolder("04_노션_지식베이스")'
-        - or:
-            - 'file.inFolder("04_노션_지식베이스/06_career_job")'
-            - 'areas.contains("커리어/직무")'
     sort:
       - property: quality_score
         direction: DESC
       - property: file.name
         direction: ASC
+    summaries:
+      quality_score: Average
+  - type: table
+    name: 🎯 취업·커리어 집중
+    filters:
+      and:
+        - file.inFolder("04_노션_지식베이스")
+        - or:
+            - file.inFolder("04_노션_지식베이스/06_career_job")
+            - areas.contains("커리어/직무")
     order:
       - file.name
       - formula.domain_label
@@ -77,22 +68,21 @@ views:
       - importance
       - urgency
       - tags
+    sort:
+      - property: quality_score
+        direction: DESC
+      - property: file.name
+        direction: ASC
     summaries:
       quality_score: Average
-
   - type: table
-    name: "📊 등급별 전체 지식"
+    name: 📊 등급별 전체 지식
     filters:
       and:
-        - 'file.inFolder("04_노션_지식베이스")'
+        - file.inFolder("04_노션_지식베이스")
     groupBy:
       property: formula.tier_group
       direction: ASC
-    sort:
-      - property: quality_score
-        direction: DESC
-      - property: file.name
-        direction: ASC
     order:
       - file.name
       - formula.domain_label
@@ -100,46 +90,44 @@ views:
       - urgency
       - quality_axes
       - synced_at
-    summaries:
-      quality_score: Average
-
-  - type: table
-    name: "📂 도메인별 지식 인벤토리"
-    filters:
-      and:
-        - 'file.inFolder("04_노션_지식베이스")'
-    groupBy:
-      property: formula.domain_label
-      direction: ASC
     sort:
       - property: quality_score
         direction: DESC
       - property: file.name
         direction: ASC
+    summaries:
+      quality_score: Average
+  - type: table
+    name: 📂 도메인별 지식 인벤토리
+    filters:
+      and:
+        - file.inFolder("04_노션_지식베이스")
+    groupBy:
+      property: formula.domain_label
+      direction: ASC
     order:
       - file.name
       - quality_score
       - importance
       - urgency
       - tags
-    summaries:
-      quality_score: Average
-
-  - type: table
-    name: "🧹 품질 점검 · 재보정 큐"
-    filters:
-      and:
-        - 'file.inFolder("04_노션_지식베이스")'
-        - or:
-            - 'quality_score < 70'
-            - and:
-                - 'quality_score >= 80'
-                - 'quality_score <= 82'
     sort:
       - property: quality_score
-        direction: ASC
+        direction: DESC
       - property: file.name
         direction: ASC
+    summaries:
+      quality_score: Average
+  - type: table
+    name: 🧹 품질 점검 · 재보정 큐
+    filters:
+      and:
+        - file.inFolder("04_노션_지식베이스")
+        - or:
+            - quality_score < 70
+            - and:
+                - quality_score >= 80
+                - quality_score <= 82
     order:
       - file.name
       - formula.domain_label
@@ -147,20 +135,24 @@ views:
       - importance
       - urgency
       - quality_axes
-
-  - type: table
-    name: "🌿 라이프보관 아카이브 (격리)"
-    filters:
-      and:
-        - 'file.inFolder("05_개인_취미_라이프")'
     sort:
       - property: quality_score
-        direction: DESC
+        direction: ASC
       - property: file.name
         direction: ASC
+  - type: table
+    name: 🌿 라이프보관 아카이브 (격리)
+    filters:
+      and:
+        - file.inFolder("05_개인_취미_라이프")
     order:
       - file.name
       - title
       - quality_score
       - importance
       - tags
+    sort:
+      - property: quality_score
+        direction: DESC
+      - property: file.name
+        direction: ASC
