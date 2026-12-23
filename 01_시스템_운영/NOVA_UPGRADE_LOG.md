@@ -126,6 +126,14 @@ flowchart TB
    - **원인**: ① `_wallpaper_chat_sync()`가 C안 라우터를 거치지 않고 로컬 7B 직결 ② 라우터 키워드가 어미형(`검색해`)만 있어 `웹 검색`·`조사`가 `노션` 키워드에 밀려 `LOCAL` 오분류 ③ 7B가 이전 턴 경고문 복붙.
    - **조치**: 월페이퍼 채팅에도 라우터+AGY 지속 세션+로컬 폴백 연결, Tier 1 키워드 어간 보강(`웹 검색`·`조사`·`리서치`·`검색 후`·`출처` 등), 경고문 중복 정규식 제거, 오염 6턴(`#99~#104`) 비파괴 격리(`summarized=1`, 백업 `jabi.db.bak_20261223_2125`), 회귀 테스트 추가.
 
+### ✅ Phase 6 — AI 드라마 제작 모듈 (`/drama` · Phase 1~3 완료) (2026-12-23)
+- **신규 패키지 (`drama/`)**: `models.py` · `character_bible.py` · `script_engine.py` · `image_worker.py` · `tts_worker.py` · `assembler.py` · `pipeline.py`
+- **시리즈 격리 구조**: `drama_projects/<시리즈>/` 독립 폴더 + `_shared/{sfx,fonts}` 공용 자산 + `cuts/cut_XX.mp4` B안 상용 영상 드롭인 슬롯
+- **ComfyUI 온디맨드 (`image_worker.py`)**: 기동 전 Ollama `keep_alive=0` VRAM 반환, 블로그용과 분리된 인물 허용 드라마 전용 Negative, 종료 즉시 `:8188` 프로세스 트리 종료(`COMFYUI_STILL_ALIVE=False`), 주인공(30대 은테 안경 그레이 수트 `seed 3010`) vs 악역(50대 올백 버건디 타이 `seed 98421`) 강한 인상 분리
+- **배역별 음성 (`tts_worker.py`)**: `edge-tts` 무료 한국어 4역할 기본 + `Qwen3-TTS` 지연 로딩 어댑터(미설치 시 자동 폴백)
+- **텔레그램 연동 ([bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))**: `/drama status|new|run|regen|resume` + `[🎬 바로 렌더링 시작]` 인라인 버튼 + 완성 `.mp4` 자동 전송
+- **검증**: `pytest tests/test_drama.py -q` **5 passed**, 실사 6컷 `office_revenge/ep_01/final/ep_01_FINAL.mp4` (`39.85s` · `4.4MB`) 실렌더 완료
+
 ---
 
 ## 4. 노바 보유 자율 도구 19종 매트릭스
