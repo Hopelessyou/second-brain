@@ -12,7 +12,7 @@ tags:
 
 # 🚀 노바(Nova) 로컬 AI 고도화 진행 현황 보고서
 
-> **최종 업데이트**: `2026-12-23 17:25` | **진행 상태**: **Phase 0 ~ Phase 5 (`C안 3단 하이브리드 라우팅 · AGY 지속 세션 · /mode 비용 가드` 1차 MVP) 100% 완료 & 실측 검증**  
+> **최종 업데이트**: `2026-12-24 01:15` | **진행 상태**: **Phase 0 ~ Phase 6 (`AI 드라마 자동 제작 모듈 /drama v3` · Plan A 삼위일체 2-Pass · `Wan 2.2 TI2V 5B` 로컬 I2V 배선 · `phone_ui`/`insert` 분리 · D단조 BGM/SFX · `apad` 정밀 싱크) 완료 & 실측 검증**  
 > **실행 환경**: `ASUS TUF Gaming F17` (`i9-13900H` · `32GB RAM` · `RTX 4060 8GB VRAM`) · Ollama `qwen2.5:7b` (`16K`) · 포트 `127.0.0.1:8766` (`/` 월페이퍼 · `/dojo` 관제실)  
 > **관련 문서**: [[NOVA_SYSTEM_GUIDE]] · [[SYSTEM_OPERATION_GUIDE]]
 
@@ -34,7 +34,8 @@ tags:
 | **버전 관리 · 웹 관제실 (`:8766/dojo`)** | 변경 비교·롤백 수단 없음 | **불변 JSON 스냅샷 무손실 롤백** + **Stitch 기반 다크 UI(사이드바·KPI·2열 Diff·팩 필터)** + 텔레그램 `/dojo` | ✅ 완료 |
 | **네이버 블로그 로직 분석** | 일반 글쓰기 규칙 3장만 존재 | **[naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py)**: 공식 API+모바일 본문 1~10위 정량 측정(제목·글자수·이미지·배치 간격) + 로컬 7B 조합 분석 (`/dojo naver`) | ✅ 완료 |
 | **대화 라우팅 & 지속 세션 (Phase 5)** | 모든 일반 대화가 로컬 7B 단일 처리 (조건부 리서치·복합 질문 한계) | **C안 3단 하이브리드** (`Tier 0 로컬 7B 0원` · `Tier 1 AGY 지속 세션 --resume` · `Tier 2 /pro`) + **`/mode`·일일 상한(40회)·1클릭 티어 전환** + 리다이렉트 URL 자동 복원 | ✅ 완료 |
-| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + `test_dojo.py` (**C안 라우터·지속세션·상한 폴백·리다이렉트 치환 포함 41 passed**) | ✅ 완료 |
+| **AI 드라마 제작 모듈 (`/drama`, Phase 6)** | 없음 (장비·편집 파이프라인만 존재) | **시리즈별 독립 폴더(`drama_projects/<slug>/`)** · **Plan A 삼위일체 2-Pass**(FaceID Plus v2 + ControlNet Union + FaceDetailer `SAM Prefer CPU`) · **`phone_ui`(Pillow 0초)·`insert`(FaceID OFF)·180° 대화 시선** · **`Wan 2.2 TI2V 5B Q4_K_M` I2V 워크플로우(+LivePortraitKJ 자동 폴백)** · **D단조 BGM/SFX + `apad` 정밀 싱크** | ✅ 완료 |
+| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + `test_dojo.py` + `test_drama.py` (**AI 드라마 6건 포함 전항목 통과**) | ✅ 완료 |
 
 ---
 
@@ -146,6 +147,16 @@ flowchart TB
 ---
 
 ## 5. 객관적 검증 증적
+
+### 5-0-a. Phase 6 AI 드라마 제작 모듈 (`/drama` v3) 실측 증적 (2026-12-24)
+
+- **모듈 구성 (`drama/`)**: [models.py](file:///G:/내%20드라이브/nova-assistant/drama/models.py) · [character_bible.py](file:///G:/내%20드라이브/nova-assistant/drama/character_bible.py) · [script_engine.py](file:///G:/내%20드라이브/nova-assistant/drama/script_engine.py) · [image_worker.py](file:///G:/내%20드라이브/nova-assistant/drama/image_worker.py) · [tts_worker.py](file:///G:/내%20드라이브/nova-assistant/drama/tts_worker.py) · [assembler.py](file:///G:/내%20드라이브/nova-assistant/drama/assembler.py) · [pipeline.py](file:///G:/내%20드라이브/nova-assistant/drama/pipeline.py) · [download_wan22_models.ps1](file:///G:/내%20드라이브/nova-assistant/drama/download_wan22_models.ps1)
+- **단위·E2E 테스트**: `python -m pytest tests/test_drama.py -q` **6/6 통과** (시리즈 격리·180° 시선·`looking at camera` 차단·`insert` FaceID OFF·`phone_ui` Pillow 렌더·`Wan 2.2 TI2V 5B` I2V 노드 배선·`LivePortraitKJ`·`Qwen3-TTS` 폴백·MP4 드롭인 조립).
+- **실전 EP.01 v3 렌더 (`office_revenge/ep_01/final/ep_01_FINAL.mp4`)**:
+  - `12컷`(가상 2분할 포함 `18 시각컷`, `50.91초`, `6.08 MB`), `COMFYUI_STILL_ALIVE=False` (VRAM 즉시 반환 확인).
+  - `phone_ui`(`cut_01` 신한은행 입금 알림 / `cut_10` 긴급 수신 전화) 0초 한글 무오류 렌더, `insert`(`cut_02`/`cut_06`/`cut_09`) FaceID 비활성화 소품 컷, 밤 조명·수트 통일, D단조 서스펜스 BGM + `phone_buzz`/`paper_slam`/`impact_boom_v2` 합성.
+  - 실측 회귀 수정 2건 반영: ① `SAMLoader` `AUTO → Prefer CPU` 전환으로 8GB VRAM OOM 방지, ② FFmpeg 세그먼트 `apad=whole_dur` 적용으로 패딩 구간 오디오-자막-영상 드리프트 완전 해소.
+  - `Wan 2.2 TI2V 5B Q4_K_M` 로컬 I2V: `ComfyUI-GGUF` + `ComfyUI-WanVideoWrapper` 설치 및 워크플로우 배선 완료, 모델 10.78 GB는 야간/고속 회선 이어받기 스크립트(`download_wan22_models.ps1`) 분리(미완료 시 `LivePortraitKJ` 자동 폴백 실측 검증).
 
 ### 5-0. Phase 5 C안 1차 MVP 실측 증적 (2026-12-23)
 
