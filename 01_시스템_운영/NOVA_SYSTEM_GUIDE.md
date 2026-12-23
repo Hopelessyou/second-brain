@@ -12,7 +12,7 @@ tags:
 
 > 🔗 **전체 PC 자동화·로컬 AI 통합 운영 문서**: [[SYSTEM_OPERATION_GUIDE]] · **고도화 진행 현황**: [[NOVA_UPGRADE_LOG]]
 
-노바(Nova)는 **외부 유료 API 비용 없이 내 PC(RTX 4060 · Ollama · Whisper · FFmpeg)에서 100% 로컬로 동작**하며, 텔레그램으로 원격 지시하고 라이브 월페이퍼로 실시간 상태를 관제하는 **1인 크리에이터 전용 AI 비서**입니다.
+노바(Nova)는 **내 PC(RTX 4060 · Ollama · Whisper · FFmpeg)의 로컬 0원 실행 엔진**과 **Antigravity 지속 세션(`--resume`)**을 결합한 **C안 3단 하이브리드 1인 크리에이터 전용 AI 비서**입니다. 텔레그램으로 원격 지시하고 라이브 월페이퍼(`:8766`)와 Nova Dojo(`:8766/dojo`)로 실시간 관제합니다.
 
 ---
 
@@ -20,24 +20,26 @@ tags:
 
 ```mermaid
 flowchart LR
-    Phone["📱 폰 텔레그램"] -->|"명령/영상/음성"| Bot["🤖 bot.py (메인 컨트롤러)"]
-    Bot -->|"대화/요약/기획 (재시도 3회)"| Ollama["🧠 Ollama (qwen2.5:7b · 16K)"]
+    Phone["📱 폰 텔레그램"] -->|"명령/영상/음성"| Bot["🤖 bot.py (메인 컨트롤러 · /mode)"]
+    Bot -->|"0토큰 의도 라우터"| Router{"C안 3단 라우팅"}
+    Router -->|"Tier 0: 노션 CRUD·로컬 도구·인사·상한 폴백"| Ollama["⚡ Ollama (qwen2.5:7b · 0원)"]
+    Router -->|"Tier 1: 일반 대화·리서치·전략·기획"| AGY["🧠 Antigravity 지속 세션 (--resume · 기본 flash)"]
+    Router -->|"Tier 2: /pro 단발 고난도 위임"| AGY2["🚀 Antigravity 워크스페이스 작업"]
     Bot -->|"음성/영상 전사"| Whisper["🎙️ faster-whisper (large-v3-turbo)"]
     Bot -->|"컷/자막/무음정리"| FFmpeg["🎬 FFmpeg + auto-editor"]
-    Bot -->|"상태/기억/승인 큐"| DB["💾 SQLite (jabi.db)"]
+    Bot -->|"상태/기억/지속세션/상한"| DB["💾 SQLite (jabi.db)"]
     Bot -->|"내장 웹서버 :8766"| HUD["🖥️ 월페이퍼 (/) · Nova Dojo (/dojo)"]
     Bot -->|"부품 바인더·모의고사"| DOJO["🥋 Nova Dojo (dojo/ · 6대 직무 2층 팩)"]
-    DOJO -.->|"배치 코칭·증류 로그"| AGY["✨ Antigravity (AGY Bridge)"]
-    Bot -.->|"고난도 코드 수정/검수"| AGY
 ```
 
 | 핵심 모듈 | 역할 |
 | :--- | :--- |
-| [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py) | 텔레그램 명령 수신(`/dojo`, `/overnight`, `/lessons` 등), 인라인 버튼 승인(HITL), 작업 오케스트레이션 |
+| [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py) | 텔레그램 명령 수신(`/mode`, `/dojo`, `/overnight`, `/lessons` 등), C안 하이브리드 파이프라인, 인라인 버튼 승인(HITL)·원클릭 티어 전환 |
+| [agy_bridge.py](file:///G:/내%20드라이브/nova-assistant/agy_bridge.py) | **0토큰 의도 라우터(`classify_chat_route`)**, 프로젝트별 **AGY 지속 세션(`--resume`, 만료 시 자동 복구)**, Google Grounding 리다이렉트 URL 병렬 치환(`<0.5s`), `/pro` 단발 위임 브릿지 |
 | [llm.py](file:///G:/내%20드라이브/nova-assistant/llm.py) | Ollama 네이티브 Function Calling(최대 6스텝), 동적 도구 필터링, 서킷 브레이커(연속 3오류 차단), 자동 `/pro` 에스컬레이션, 자가학습 `lessons` 주입, 2단계 검수 |
 | [assistant_tools.py](file:///G:/내%20드라이브/nova-assistant/assistant_tools.py) | 자율 도구 19종(노션 CRUD·우체통·화이트리스트 CLI·문서비교·교훈저장·웹검색·할일·워처), 코드 레벨 시크릿/폐기 차단, `/overnight` 야간 작업 실행기, 고도화 모닝 브리핑 |
 | [rag.py](file:///G:/내%20드라이브/nova-assistant/rag.py) | B안 `quality_score`·`🔥즉시적용` 가중치 + 60초 mtime Hot-Reload 로컬 RAG (`notion-resources-knowledge` + `second-brain/00_MOC` 통합 색인) |
-| [memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py) | SQLite 기반 프로젝트별(P1~P4) 기억, 영구 기억(`user_profile_facts`), **자가학습 교훈(`lessons`)**, **야간 작업 큐(`overnight_jobs`)**, 할일(`tasks`), 워처(`watchers`) |
+| [memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py) | SQLite 기반 프로젝트별(P1~P4) 기억, **모드/상한 설정(`chat_settings`)**, **AGY 지속 세션(`agy_sticky_threads`)**, **일일 호출량(`agy_daily_usage`)**, 영구 기억(`user_profile_facts`), 자가학습 교훈(`lessons`), 야간 큐(`overnight_jobs`) |
 | [dojo/store.py](file:///G:/내%20드라이브/nova-assistant/dojo/store.py) · [engine.py](file:///G:/내%20드라이브/nova-assistant/dojo/engine.py) · [packs_catalog.py](file:///G:/내%20드라이브/nova-assistant/dojo/packs_catalog.py) | **Nova Dojo 2층 부품 바인더(`공통+분야팩`, 1회 1,500t 상한)**, 불변 스냅샷·무손실 롤백, 로컬 `qwen2.5:7b` 자동 모의고사·배치 코칭, 파인튜닝 답안지(`distill_logs.jsonl`) 자동 축적 |
 | [dojo/naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py) | 네이버 검색 상위 1~10위 제목 구조·글자수·이미지 수·글-이미지 배치 간격 Python 정량 측정 + 로컬 7B 조합 분석(24시간 캐시) |
 | [video_editor.py](file:///G:/내%20드라이브/nova-assistant/video_editor.py) | `/autocut` · `/cut` 9:16 세로 쇼츠 NVENC 변환 + **Whisper 쇼츠 안전영역(`MarginV=420`) ASS 자막 번인** + **`-14 LUFS` 오디오 표준화** |
@@ -45,6 +47,22 @@ flowchart LR
 | [video_pipeline.py](file:///G:/내%20드라이브/nova-assistant/video_pipeline.py) | `/edit` C안(요약+3안 기획), 전사 캐시, 하단 25% 자막 감지, 스토리 아크 편집, B안 파일명 |
 | [content_factory.py](file:///G:/내%20드라이브/nova-assistant/content_factory.py) | 3인 콘텐츠 공장(리서처→작가→검수자) 및 **단계별 디스크 체크포인트/이어하기** |
 | [status_server.py](file:///G:/내%20드라이브/nova-assistant/status_server.py) · [wallpaper.html](file:///G:/내%20드라이브/nova-assistant/wallpaper.html) · [dojo_ui.html](file:///G:/내%20드라이브/nova-assistant/dojo/dojo_ui.html) | `127.0.0.1:8766` 비차단 상태 API · Concept C 월페이퍼(`/`) · **Stitch 기반 Nova Dojo 관제실(`/dojo`)** |
+
+---
+
+## 1-1. C안 3단 하이브리드 라우팅 & AGY 지속 세션 (기본 `hybrid` 모드)
+
+일반 대화를 보내면 기본적으로 **AGY 지속 세션(Tier 1)**이 문맥을 이어받아 응답하며, 정형 로컬 업무·짧은 인사·일일 상한 도달 시에만 **로컬 7B(Tier 0 · 0원)**로 자동 분기됩니다.
+
+| 구분 | 라우팅 대상 | 대화 연속성 | 처리 대상 예시 |
+| :--- | :--- | :---: | :--- |
+| **Tier 0 (로컬 7B)** | Ollama `qwen2.5:7b` (0원 · 1~3초) | 로컬 `jabi.db` 기억 | 짧은 인사(`안녕`/`확인`), 노션 PARA 일정·할일 CRUD, 우체통·할당제·기억·교훈·로컬 도구, **일일 상한 도달 시 자동 폴백** |
+| **Tier 1 (일반 대화)** | Antigravity `agy.exe --resume` (기본 `flash`) | **지속 세션 유지** (`P1~P4`별 `conversation_id` 저장) | 일반 대화, 조건부 유튜브/웹 리서치, 취업·전략·기획·코드 질의 *(응답 내 리다이렉트 URL 자동 복원)* |
+| **Tier 2 (`/pro`)** | Antigravity `CreateConversation` (`agy_inbox`) | **단발성** (매번 새 대화 생성) | 독립적인 워크스페이스 코드 수정·파일 작업·디버깅 위임 |
+
+- **일일 비용 가드레일**: 기본 상한 **40회/일**(KST 기준). 75%(30회) 도달 시 경고 표시, 100%(40회) 도달 시 로컬 7B로 자동 전환(`/mode limit <5~200>`으로 조정).
+- **원클릭 상호 전환**: 모든 응답 하단에 **`[⚡ 로컬 7B로 다시 처리]`** 또는 **`[🧠 AGY로 다시 묻기]`** 버튼이 붙어 필요 시 즉시 다른 엔진으로 재실행할 수 있습니다.
+- **세션 초기화**: `/mode reset`은 현재 프로젝트의 AGY 지속 세션만 초기화하며, `/reset`은 로컬 대화 기억과 AGY 지속 세션을 함께 초기화합니다.
 
 ---
 
@@ -142,10 +160,11 @@ flowchart TD
 
 | 명령어 | 기능 |
 | :--- | :--- |
-| `/p1` ~ `/p4` | 프로젝트별 대화 기억 전환 (맥락 섞임 방지) |
+| `/mode` | C안 응답 모드(`local`·`hybrid`·`agy`)·일일 상한(`limit N`)·AGY 모델(`flash`/`lite`/`pro`/`high`)·지속 세션(`reset`) 제어 |
+| `/p1` ~ `/p4` | 프로젝트별 대화 기억 및 AGY 지속 세션 전환 (맥락 섞임 방지) |
 | `/dojo` | Nova Dojo 6대 직무 바인더 현황 조회 (`list` · `show` · `history` · `diff` · `approve` · `rollback`) |
 | `/dojo naver <키워드>` | 네이버 블로그 상위 1~10위 제목·글자수·이미지 배치 실측 + 로컬 7B 조합 분석 |
-| `/pro <요청>` | 고난도 리서치·코드 작업을 Antigravity에 즉시 원격 위임 |
+| `/pro <요청>` | 고난도 리서치·코드 작업을 Antigravity에 **단발성**으로 즉시 원격 위임 |
 | `/improve` (`/fix`) | 최근 대화를 로컬 AI가 자체 진단 → 문제점·원문을 Antigravity에 전달해 개선 요청 (`바로`·`미리보기` 지원) |
 | `/overnight [지금] <목표>` | 가역 경계(`drafts/`) 내 무인 야간 작업 예약 및 5칸 브리핑 |
 | `/lessons [추가\|삭제]` | 자가학습 영구 교훈 메모리 관리 |
@@ -168,7 +187,7 @@ flowchart TD
 
 | 우선순위 | 고도화 영역 | 현재 한계 | 개선 방향 (목표 모습) |
 | :---: | :--- | :--- | :--- |
-| **1순위** | **멀티모델 지능 라우팅** | 모든 판단을 `qwen2.5:7b` 1개에 의존해 복잡한 다중 도구 추론·정교한 제안서 작성 시 정확도 저하 | 단순 분류·요약·파일 관리는 로컬 `7B`로 0원 처리하고, 복잡한 기획·이력서 맞춤 분석·코드 수정은 로컬 `14B+` 또는 Antigravity/상위 모델로 자동 라우팅 |
+| **1순위** | **멀티모델 지능 라우팅** | ✅ **1차 MVP 완료 (2026-12-23 · Phase 5)** | C안 3단 하이브리드(`Tier 0 로컬 7B` · `Tier 1 AGY 지속 세션 --resume` · `Tier 2 /pro`) + `/mode`·일일 상한(40회)·원클릭 전환 버튼 적용 완료 |
 | **2순위** | **이메일·캘린더·노션 양방향 동기화** | `tasks`(할일)가 로컬 SQLite에만 있어 외부 일정·메일과 단절됨 | Gmail(중요 메일/채용 답장 감지), Google Calendar(면접·마감 일정 방어), Notion DB와 양방향 연동해 **일정 충돌 경고 + 즉각 답장 초안 푸시** |
 | **3순위** | **자가 검증(Self-Verify) 에이전트 루프** | 도구 실행 결과가 비어 있거나 실패해도 단순 1회 보고로 끝나는 경우가 있음 | 웹 검색 결과가 부족하면 검색어를 바꿔 재검색하고, 초안·파일 생성 후 체크리스트 기준으로 스스로 1회 검증·보완한 뒤 보고 |
 | **4순위** | **결과 피드백 학습 (Outcome Memory)** | 사용자가 어떤 제안/편집안을 승인·거절했는지 선호 패턴을 장기 학습하지 못함 | 승인(`approve`)·거절(`reject`)·수정 지시 이력을 `user_profile_facts`에 누적 반영해 **사용자 취향과 합격률/반응률이 높은 패턴을 우선 추천** |

@@ -121,6 +121,10 @@ flowchart TB
    - 1차 라이브 테스트에서 발견된 PowerShell `Invoke-WebRequest` 타임아웃을 프롬프트 가드레일(75초 상한)로 차단하고, 응답 내 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 링크는 Python `httpx` 병렬 `Location` 조회(`_resolve_grounding_redirects`, <0.5초)로 실제 `youtube.com/watch?v=...` URL로 자동 치환.
 3. **`/mode` 실시간 토글 & 일일 호출 상한 가드레일** ([memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py), [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))
    - SQLite `chat_settings` + `agy_daily_usage`(KST 기준) 신설. `/mode` (`local` · `hybrid` · `agy`), `/mode limit <5~200>` (기본 40회, 75% 경고, 100% 도달 시 `LOCAL` 자동 폴백), `/mode model flash|lite|pro|high`, `/mode reset` 지원 및 `/status`·`/help`·봇 명령 메뉴 등록.
+4. **핫픽스 (2026-12-23 21:25) — 월페이퍼 채팅 C안 우회 버그** ([bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py), [agy_bridge.py](file:///G:/내%20드라이브/nova-assistant/agy_bridge.py), [llm.py](file:///G:/내%20드라이브/nova-assistant/llm.py))
+   - **증상**: 월페이퍼 채팅에서 `"웹 검색으로 영상 편집 순서 조사 후 노션 기록"` 요청 시 AGY 호출 0건, 로컬 7B가 내부 Dojo 팩 복붙 + 노션 허위 완료 보고 + 경고문 2줄 중복.
+   - **원인**: ① `_wallpaper_chat_sync()`가 C안 라우터를 거치지 않고 로컬 7B 직결 ② 라우터 키워드가 어미형(`검색해`)만 있어 `웹 검색`·`조사`가 `노션` 키워드에 밀려 `LOCAL` 오분류 ③ 7B가 이전 턴 경고문 복붙.
+   - **조치**: 월페이퍼 채팅에도 라우터+AGY 지속 세션+로컬 폴백 연결, Tier 1 키워드 어간 보강(`웹 검색`·`조사`·`리서치`·`검색 후`·`출처` 등), 경고문 중복 정규식 제거, 오염 6턴(`#99~#104`) 비파괴 격리(`summarized=1`, 백업 `jabi.db.bak_20261223_2125`), 회귀 테스트 추가.
 
 ---
 

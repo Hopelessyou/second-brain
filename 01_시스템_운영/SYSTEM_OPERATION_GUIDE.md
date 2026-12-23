@@ -10,7 +10,7 @@ tags:
 
 # 🖥️ ASUS TUF AI 워크스테이션 · 전체 자동화 & 로컬 AI 통합 운영 가이드
 
-> **최종 업데이트**: `2026-12-16`  
+> **최종 업데이트**: `2026-12-23`  
 > **하드웨어**: `ASUS TUF Gaming F17 (FX707VV4)` · `Intel i9-13900H (14C/20T)` · `RAM 31.63 GB` · `RTX 4060 Laptop GPU (8 GB VRAM)`  
 > **상세 비서 매뉴얼**: [[NOVA_SYSTEM_GUIDE]]
 
@@ -43,10 +43,11 @@ flowchart TB
 
     PG -->|"수집됨 영상 발견 시"| OL
     PG -->|"조사/보관/블로그 1건 이상 시"| AGY
-    NOVA --> OL
+    NOVA -->|"Tier 0: 정형 노션·로컬 도구·상한 폴백"| OL
+    NOVA -->|"Tier 1: 일반 대화·리서치·전략 (지속 세션 --resume)"| AGY
     NOVA --> WH
-    NOVA -->|":8766 JSON"| WALL
-    NOVA -.->|"/pro · 자가치유"| AGY
+    NOVA -->|":8766 JSON (월페이퍼 · /dojo)"| WALL
+    NOVA -.->|"Tier 2: /pro 단발 위임 · 자가치유"| AGY
     CF -->|"기동 전 Ollama VRAM 언로드"| OL
 ```
 
@@ -57,7 +58,7 @@ flowchart TB
 | 구성 요소 | 역할 | 핵심 설정 및 위치 | 비고 |
 | :--- | :--- | :--- | :--- |
 | **Ollama** | 로컬 LLM 추론 서버 (`:11434`) | `qwen2.5:7b` (4.7GB, 주력 · 100% VRAM 적재)<br>`gemma4:latest` (9.6GB, 보조) | `codellama:13b`(7.4GB) 제거 완료 |
-| **Nova 봇** | 텔레그램 1인 비서 · PC/영상 제어 | [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py) · DB: `C:\Users\USER\.jabi\jabi.db` | Windows Named Mutex로 중복 실행 원천 차단 |
+| **Nova 봇** | 텔레그램 1인 비서 · **C안 3단 하이브리드 라우팅** (`/mode`) | [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py) · [agy_bridge.py](file:///G:/내%20드라이브/nova-assistant/agy_bridge.py) · DB: `C:\Users\USER\.jabi\jabi.db` | 일반 대화=AGY 지속 세션(`--resume`, 일 40회 가드) / 정형·로컬=7B 0원 / `/pro`=단발 위임 · Mutex 단일 실행 |
 | **faster-whisper** | 음성/영상 한국어 STT | [media_tools.py](file:///G:/내%20드라이브/nova-assistant/media_tools.py) (`large-v3-turbo`) | 격리 `python.exe` 서브프로세스 실행 |
 | **FFmpeg (NVENC)** | 쇼츠(`/cut`, `/autocut`) & 본편(`/edit`) | [video_editor.py](file:///G:/내%20드라이브/nova-assistant/video_editor.py) · [video_pipeline.py](file:///G:/내%20드라이브/nova-assistant/video_pipeline.py) | `h264_nvenc` GPU 가속 우선 + `libx264` 폴백 |
 | **ComfyUI** | 블로그 16:9 이미지 온디맨드 생성 | [comfyui_image_gen.py](file:///G:/내%20드라이브/AI_Supercomputer/02_Active_Projects/personal_blog_publisher/comfyui_image_gen.py) | 기동 직전 Ollama VRAM 자동 언로드(`keep_alive: 0`) |
