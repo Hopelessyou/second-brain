@@ -12,7 +12,7 @@ tags:
 
 # 🚀 노바(Nova) 로컬 AI 고도화 진행 현황 보고서
 
-> **최종 업데이트**: `2026-12-23 03:47` | **진행 상태**: **Phase 0 ~ Phase 4 (`Nova Dojo` 2층 부품 바인더 · 롤백 관제실 · 네이버 SERP 분석기) 100% 완료 & 실측 검증**  
+> **최종 업데이트**: `2026-12-23 17:25` | **진행 상태**: **Phase 0 ~ Phase 5 (`C안 3단 하이브리드 라우팅 · AGY 지속 세션 · /mode 비용 가드` 1차 MVP) 100% 완료 & 실측 검증**  
 > **실행 환경**: `ASUS TUF Gaming F17` (`i9-13900H` · `32GB RAM` · `RTX 4060 8GB VRAM`) · Ollama `qwen2.5:7b` (`16K`) · 포트 `127.0.0.1:8766` (`/` 월페이퍼 · `/dojo` 관제실)  
 > **관련 문서**: [[NOVA_SYSTEM_GUIDE]] · [[SYSTEM_OPERATION_GUIDE]]
 
@@ -33,7 +33,8 @@ tags:
 | **로컬 AI 직무 고도화 (`Nova Dojo`)** | 단일 하드코딩 프롬프트 (영상 규칙 1종만 존재) | **6대 실무 직무 2층 부품 바인더(`공통+분야팩`, 1회 1,500t 상한)** + AutoResearch 배치 수련 + **`distill_logs.jsonl` 자동 축적 (`53/300건`)** | ✅ 완료 |
 | **버전 관리 · 웹 관제실 (`:8766/dojo`)** | 변경 비교·롤백 수단 없음 | **불변 JSON 스냅샷 무손실 롤백** + **Stitch 기반 다크 UI(사이드바·KPI·2열 Diff·팩 필터)** + 텔레그램 `/dojo` | ✅ 완료 |
 | **네이버 블로그 로직 분석** | 일반 글쓰기 규칙 3장만 존재 | **[naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py)**: 공식 API+모바일 본문 1~10위 정량 측정(제목·글자수·이미지·배치 간격) + 로컬 7B 조합 분석 (`/dojo naver`) | ✅ 완료 |
-| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + **`test_dojo.py` 5/5 passed** (2층 팩 상한·무손실 롤백·네이버 파서·웹 API 포함) | ✅ 완료 |
+| **대화 라우팅 & 지속 세션 (Phase 5)** | 모든 일반 대화가 로컬 7B 단일 처리 (조건부 리서치·복합 질문 한계) | **C안 3단 하이브리드** (`Tier 0 로컬 7B 0원` · `Tier 1 AGY 지속 세션 --resume` · `Tier 2 /pro`) + **`/mode`·일일 상한(40회)·1클릭 티어 전환** + 리다이렉트 URL 자동 복원 | ✅ 완료 |
+| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + `test_dojo.py` (**C안 라우터·지속세션·상한 폴백·리다이렉트 치환 포함 41 passed**) | ✅ 완료 |
 
 ---
 
@@ -110,6 +111,17 @@ flowchart TB
    - 텔레그램 `/dojo` (`list`·`show`·`history`·`diff`·`approve`·`rollback`) 및 `/dojo naver <키워드>` 실시간 1~10위 분석 명령 추가.
    - 로컬 `qwen2.5:7b` Structured Outputs 호출 시 출력 토큰 상한(`num_predict: 700`, `repeat_penalty: 1.1`, 45초 타임아웃)으로 JSON 무한 반복 버그 원천 차단.
 
+### ✅ Phase 5 — C안 3단 하이브리드 라우팅 & AGY 지속 세션 1차 MVP (2026-12-23)
+1. **0토큰 결정론적 의도 라우터 (`Tier 0 / Tier 1 / Tier 2`)** ([agy_bridge.py](file:///G:/내%20드라이브/nova-assistant/agy_bridge.py), [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))
+   - **Tier 0 (`LOCAL` · `qwen2.5:7b` · 0원/즉시)**: 정형 노션 PARA 일정·할일·상태 CRUD, 우체통·워처·기억·교훈·할당제·로컬 파일/도구, 짧은 인사·확인.
+   - **Tier 1 (`AGY` · 지속 세션 · 기본 `flash`=`gemini-4-hydrogen-medium`)**: 일반 대화, 조건부 유튜브/웹 리서치, 취업·전략·기획·코드 질의는 로컬 7B를 거치지 않고 AGY로 직통 처리.
+   - **원클릭 상호 전환 & 안전 폴백**: 모든 응답 하단에 출처·지연·일일 누적 배지와 `[⚡ 로컬 7B로 다시 처리]` / `[🧠 AGY로 다시 묻기]` 버튼 부착, AGY 일시 오류 시 로컬 7B 자동 폴백.
+2. **프로젝트별 AGY 지속 세션(Sticky Thread) & Google Grounding URL 자동 복원** ([memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py), [agy_bridge.py](file:///G:/내%20드라이브/nova-assistant/agy_bridge.py))
+   - SQLite `agy_sticky_threads`에 `P1~P4` 프로젝트별 `conversation_id`를 영속화하고 `agy.exe --output-format json --resume <id>` + UTF-8 stdin으로 이어쓰기(IDE 포트 변경에 무영향, 프롬프트 캐시 히트). 만료 시 1회 새 세션 자동 복구, `/reset` 시 동시 초기화.
+   - 1차 라이브 테스트에서 발견된 PowerShell `Invoke-WebRequest` 타임아웃을 프롬프트 가드레일(75초 상한)로 차단하고, 응답 내 `vertexaisearch.cloud.google.com/grounding-api-redirect/...` 링크는 Python `httpx` 병렬 `Location` 조회(`_resolve_grounding_redirects`, <0.5초)로 실제 `youtube.com/watch?v=...` URL로 자동 치환.
+3. **`/mode` 실시간 토글 & 일일 호출 상한 가드레일** ([memory.py](file:///G:/내%20드라이브/nova-assistant/memory.py), [bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))
+   - SQLite `chat_settings` + `agy_daily_usage`(KST 기준) 신설. `/mode` (`local` · `hybrid` · `agy`), `/mode limit <5~200>` (기본 40회, 75% 경고, 100% 도달 시 `LOCAL` 자동 폴백), `/mode model flash|lite|pro|high`, `/mode reset` 지원 및 `/status`·`/help`·봇 명령 메뉴 등록.
+
 ---
 
 ## 4. 노바 보유 자율 도구 19종 매트릭스
@@ -122,6 +134,14 @@ flowchart TB
 ---
 
 ## 5. 객관적 검증 증적
+
+### 5-0. Phase 5 C안 1차 MVP 실측 증적 (2026-12-23)
+
+- **단위·회귀 테스트**: `python -m py_compile memory.py agy_bridge.py bot.py` 통과, `python -m pytest -q` **41 passed** *(기존 노션 이관 미반영 레거시 `add_todo` 1건 별도)* — 의도 라우터·수동 모드·75%/100% 상한 폴백·Sticky 3턴(생성/이어쓰기/자동복구)·`/reset` 동시초기화·grounding 리다이렉트 치환 전항목 통과.
+- **라이브 2턴 지속 세션 스모크 (`gemini-4-hydrogen-medium`)**:
+  - 1턴 (`"유튜브에서 영상 편집 기초 강의 링크 2개만 한국어로 찾아줘"`): `ok=True`, `28.5s`, 실제 한국어 강의 2건(비됴클래스 프리미어 프로 2026 · 다빈치 리졸브 1-20 합본) 반환.
+  - 2턴 (`"방금 찾아준 2개 중에 완전 초보자가 제일 먼저 볼 1개만..."`): `resumed=True`, `turn_count=2`, 증분 ~10.3초 만에 1턴 문맥을 정확히 참조해 2번(무료 다빈치 리졸브) 선정.
+  - Grounding 리다이렉트 병렬 치환 실측: `<0.5s` 만에 `youtube.com/watch?v=LTY80UnUUbY`, `youtube.com/watch?v=hx9Z3GC0Ii8` 실제 URL 복원 확인.
 
 ### 5-1. Phase 4 실측 성적표 (2026-12-23 · 로컬 `qwen2.5:7b` 전면 테스트)
 
