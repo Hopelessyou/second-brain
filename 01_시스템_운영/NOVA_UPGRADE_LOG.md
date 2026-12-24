@@ -156,7 +156,11 @@ flowchart TB
   - `12컷`(가상 2분할 포함 `18 시각컷`, `50.91초`, `6.08 MB`), `COMFYUI_STILL_ALIVE=False` (VRAM 즉시 반환 확인).
   - `phone_ui`(`cut_01` 신한은행 입금 알림 / `cut_10` 긴급 수신 전화) 0초 한글 무오류 렌더, `insert`(`cut_02`/`cut_06`/`cut_09`) FaceID 비활성화 소품 컷, 밤 조명·수트 통일, D단조 서스펜스 BGM + `phone_buzz`/`paper_slam`/`impact_boom_v2` 합성.
   - 실측 회귀 수정 2건 반영: ① `SAMLoader` `AUTO → Prefer CPU` 전환으로 8GB VRAM OOM 방지, ② FFmpeg 세그먼트 `apad=whole_dur` 적용으로 패딩 구간 오디오-자막-영상 드리프트 완전 해소.
-  - `Wan 2.2 TI2V 5B Q4_K_M` 로컬 I2V: `ComfyUI-GGUF` + `ComfyUI-WanVideoWrapper` 설치 및 워크플로우 배선 완료, 모델 10.78 GB는 야간/고속 회선 이어받기 스크립트(`download_wan22_models.ps1`) 분리(미완료 시 `LivePortraitKJ` 자동 폴백 실측 검증).
+  - **`Wan 2.2 TI2V 5B Q4_K_M` 로컬 I2V 실전 가동 완료 (`ref_01_remake`, 4:3 18컷 · 60.36초)**:
+    - 모델 3종(`10.78 GB`: `Wan2.2-TI2V-5B-Q4_K_M.gguf` `3.2 GB` · `Wan2_2_VAE_bf16.safetensors` `1.31 GB` · `umt5-xxl-enc-fp8_e4m3fn.safetensors` `6.27 GB`) 확보 완료.
+    - ComfyUI `v0.3.14` 코어 무수정 상태로 `ComfyUI-WanVideoWrapper` 호환 패치(`apply_rope1` in `model.py`, `Wan21/Wan22` in `latent_preview.py`·`nodes_model_loading.py`) → 10개 노드 전부 정상 로드 확인.
+    - **물리 액션 5컷(`cut_04` 노트 정리 `diff=56.97`, `cut_07` 유리문 퇴사 `diff=61.82`, `cut_08` 감사팀 3인 보행 `diff=72.43`, `cut_15` 엘리베이터 전진 `diff=58.79`, `cut_17` 재무 서류 펜 이동 `diff=28.27`)** RTX 4060 8GB 실전 생성(컷당 ~310~388초, `COMFYUI_STILL_ALIVE=False`).
+    - 최종 산출물: `18컷 중 15컷 실제 모션 MP4`(Wan 2.2 5컷 + LivePortrait 10컷), `ep_01_FINAL.mp4` (`7.64 MB`), `ref_vs_ours_side_by_side.mp4` (`6.32 MB`).
 
 ### 5-0. Phase 5 C안 1차 MVP 실측 증적 (2026-12-23)
 
