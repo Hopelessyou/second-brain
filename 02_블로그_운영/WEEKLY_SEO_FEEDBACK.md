@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-24
+updated: 2026-12-25
 source: "G:\내 드라이브\AI_Supercomputer\02_Active_Projects\personal_blog_publisher\analytics\WEEKLY_SEO_FEEDBACK.md"
 type: 실행자산
 tags:

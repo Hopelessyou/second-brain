@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "C (40~54)"
 quality_score: 54
 urgency: "🧊 장기교양"
-updated: 2026-12-24
+updated: 2026-12-25
 tags:
   - 라이프보관
   - 라이프스타일
