@@ -12,7 +12,7 @@ tags:
 
 # 🚀 노바(Nova) 로컬 AI 고도화 진행 현황 보고서
 
-> **최종 업데이트**: `2026-12-24 01:15` | **진행 상태**: **Phase 0 ~ Phase 6 (`AI 드라마 자동 제작 모듈 /drama v3` · Plan A 삼위일체 2-Pass · `Wan 2.2 TI2V 5B` 로컬 I2V 배선 · `phone_ui`/`insert` 분리 · D단조 BGM/SFX · `apad` 정밀 싱크) 완료 & 실측 검증**  
+> **최종 업데이트**: `2026-12-26 00:18` | **진행 상태**: **Phase 0 ~ Phase 7 (`AI 드라마 B안 3계층 고도화` · 한국 상업 라이선스 차단기 · Stage A 연락지 HITL / Stage B `/overnight` 야간 GPU · `HandDetailer` · `InpaintCropAndStitch` · `Wan 2.2 shift=8.0/cfg=3.5` · Pass 4 `4x-UltraSharp`+`Practical-RIFE 48fps` · `_evidence/` 저작권 증빙 · B안 `:8189` 0GB 모델 공유) 완료 & 실측 검증**  
 > **실행 환경**: `ASUS TUF Gaming F17` (`i9-13900H` · `32GB RAM` · `RTX 4060 8GB VRAM`) · Ollama `qwen2.5:7b` (`16K`) · 포트 `127.0.0.1:8766` (`/` 월페이퍼 · `/dojo` 관제실)  
 > **관련 문서**: [[NOVA_SYSTEM_GUIDE]] · [[SYSTEM_OPERATION_GUIDE]]
 
@@ -35,7 +35,7 @@ tags:
 | **네이버 블로그 로직 분석** | 일반 글쓰기 규칙 3장만 존재 | **[naver_analyzer.py](file:///G:/내%20드라이브/nova-assistant/dojo/naver_analyzer.py)**: 공식 API+모바일 본문 1~10위 정량 측정(제목·글자수·이미지·배치 간격) + 로컬 7B 조합 분석 (`/dojo naver`) | ✅ 완료 |
 | **대화 라우팅 & 지속 세션 (Phase 5)** | 모든 일반 대화가 로컬 7B 단일 처리 (조건부 리서치·복합 질문 한계) | **C안 3단 하이브리드** (`Tier 0 로컬 7B 0원` · `Tier 1 AGY 지속 세션 --resume` · `Tier 2 /pro`) + **`/mode`·일일 상한(40회)·1클릭 티어 전환** + 리다이렉트 URL 자동 복원 | ✅ 완료 |
 | **AI 드라마 제작 모듈 (`/drama`, Phase 6)** | 없음 (장비·편집 파이프라인만 존재) | **시리즈별 독립 폴더(`drama_projects/<slug>/`)** · **Plan A 삼위일체 2-Pass**(FaceID Plus v2 + ControlNet Union + FaceDetailer `SAM Prefer CPU`) · **`phone_ui`(Pillow 0초)·`insert`(FaceID OFF)·180° 대화 시선** · **`Wan 2.2 TI2V 5B Q4_K_M` I2V 워크플로우(+LivePortraitKJ 자동 폴백)** · **D단조 BGM/SFX + `apad` 정밀 싱크** | ✅ 완료 |
-| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + `test_dojo.py` + `test_drama.py` (**AI 드라마 6건 포함 전항목 통과**) | ✅ 완료 |
+| **자동화 테스트 (`pytest`)** | 25 passed | `test_jabi.py` + `test_dojo.py` + `test_drama.py` (**AI 드라마 8건 포함 전항목 통과**) | ✅ 완료 |
 
 ---
 
@@ -134,6 +134,15 @@ flowchart TB
 - **배역별 음성 (`tts_worker.py`)**: `edge-tts` 무료 한국어 4역할 기본 + `Qwen3-TTS` 지연 로딩 어댑터(미설치 시 자동 폴백)
 - **텔레그램 연동 ([bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))**: `/drama status|new|run|regen|resume` + `[🎬 바로 렌더링 시작]` 인라인 버튼 + 완성 `.mp4` 자동 전송
 - **검증**: `pytest tests/test_drama.py -q` **5 passed**, 실사 6컷 `office_revenge/ep_01/final/ep_01_FINAL.mp4` (`39.85s` · `4.4MB`) 실렌더 완료
+
+### ✅ Phase 7 — AI 드라마 B안 3계층 고도화 & 실사 Pass 4 (`4x-UltraSharp` + `Practical-RIFE 48fps`) 실측 (2026-12-26)
+- **3계층 역할 분담 아키텍처**: **Antigravity**(`episode_spec.json` 6-Slot·8대 시네마틱·Motion Arc·Lock/Exclude) → **Nova AI**(`/drama spec` Stage A 연락지 HITL 승인 → `/overnight` `drama_stage_b:` 야간 무인 GPU 큐) → **로컬 PC RTX 4060 8GB** (1-Pass 1-Model `/free` 시분할)
+- **한국 상업 라이선스 & 가드레일 (`drama/license_guard.py`)**: `HunyuanVideo` · `FramePack` · `MiniMax H3` · `NoobAI` · `Qwen-Image-2.1` · `GIMM-VFI` · `ToonCrafter` 코드 레벨 차단 + Wan 2.2 `4n+1` · `<=95단어` · `오빗 45°` · `원거리 다인` 사전 경고
+- **Pass 2~4 업그레이드 (`drama/image_worker.py`, `drama/pipeline.py`, `bot.py`, `assistant_tools.py`)**:
+  - Pass 2 `hand_yolov8s.pt` HandDetailer + `insert` 인물 컷 자동 FaceDetailer, Pass 2.5 `InpaintCropImproved`/`InpaintStitchImproved`, Pass 3 `Wan 2.2` (`shift=8.0, cfg=3.5, steps=22`), Pass 4 `4x-UltraSharp.pth` (`1440×1080`) + `Practical-RIFE` (`rife49.pth` 24→48fps), `_evidence/` 한국 저작권 증빙 아카이빙(`episode_spec_snapshot.json`, `license_audit.json`, `render_provenance.json`)
+- **B안 격리 최신 환경 준비 (`drama/setup_comfyui_b_isolated.ps1`)**: `ComfyUI v0.3.14` 무손상 유지, `C:\Users\USER\Desktop\ComfyUI_B_Latest` (`:8189`) + `extra_model_paths.yaml` (0 GB 중복 공유) 준비 완료
+- **실사 3컷 Before vs After 실측 (`ref_01_remake` `cut_04`/`cut_08`/`cut_17`)**:
+  - Before `640×480 @ 24fps` → After **`1440×1080`** (`cut_04` `814KB`, `cut_08` `1,919KB`, `cut_17` `4x-UltraSharp + RIFE 48fps 97f` `234.5s` 실측 OOM 0건, `COMFYUI_STILL_ALIVE=False`), `pytest tests/test_drama.py -q` **8/8 통과**
 
 ---
 

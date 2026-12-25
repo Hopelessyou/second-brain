@@ -12,31 +12,34 @@ tags:
 
 # 🎨 ComfyUI 세팅 노드 · 워크플로우 · 서버 운영 가이드
 
-> **최종 업데이트**: `2026-12-25` | **설치 경로**: `C:\Users\USER\Desktop\ComfyUI_windows_portable`  
+> **최종 업데이트**: `2026-12-26` | **설치 경로**: `C:\Users\USER\Desktop\ComfyUI_windows_portable` (기존 v0.3.14 · `:8188`) + `C:\Users\USER\Desktop\ComfyUI_B_Latest` (B안 격리 준비 · `:8189` · 0 GB 모델 공유)  
 > **실행 환경**: `ComfyUI v0.3.14` · `RTX 4060 Laptop GPU (8GB VRAM)` · `32GB RAM` · 웹 UI `http://127.0.0.1:8188`  
 > **관련 문서**: [[NOVA_UPGRADE_LOG]] · [[NOVA_SYSTEM_GUIDE]] · [[36_ComfyUI_고도화_삼위일체노드_얼굴교체_실사영상_8GB전략]] · [[37_PixAI_아키텍처_ComfyUI_대체구축_한국TCO_라이선스_레퍼런스가이드]] · [[14_힉스필드_숏드라마_ClaudeMCP_제작가이드]]
 
 ---
 
-## 1. 설치된 커스텀 노드 12종
+## 1. 설치된 커스텀 노드 14종
 
 | 커스텀 노드 폴더 | 핵심 역할 | AI 드라마 모듈 사용 |
 | :--- | :--- | :---: |
 | **`ComfyUI_IPAdapter_plus`** | 얼굴·신원 고정 (`IPAdapterUnifiedLoaderFaceID`, `IPAdapterFaceID` — Plus v2) | ✅ Pass 1 |
 | **`comfyui_controlnet_aux`** | 배경 구조·윤곽선·포즈 보조 전처리 (`ControlNet Union ProMax` 연동) | ✅ Pass 1 |
-| **`ComfyUI-Impact-Pack`** | 얼굴/손 자동 검출 후 피부·눈동자 복원 (`FaceDetailer`, `SAMLoader`) | ✅ Pass 2 |
-| **`ComfyUI-Impact-Subpack`** | `UltralyticsDetectorProvider` (`face_yolov8m.pt`, `hand_yolov8s.pt`) | ✅ Pass 2 |
+| **`ComfyUI-Impact-Pack`** | 얼굴·손 자동 검출 후 피부·눈동자·손가락 복원 (`FaceDetailer`, `SAMLoader`) | ✅ Pass 2 |
+| **`ComfyUI-Impact-Subpack`** | `UltralyticsDetectorProvider` (`face_yolov8m.pt`, `hand_yolov8s.pt`) | ✅ Pass 2 (얼굴+손) |
+| **`ComfyUI-Inpaint-CropAndStitch`** | 배경 픽셀 손상 없는 국소 정밀 수정 (`InpaintCropImproved`, `InpaintStitchImproved`) | ✅ Pass 2.5 |
 | **`ComfyUI-LivePortraitKJ`** | 스틸 이미지 얼굴 표정·눈깜빡임·입모양 미세 모션 | ✅ Pass 3 (얼굴) |
-| **`ComfyUI-WanVideoWrapper`** | **`Wan 2.2 TI2V 5B`** 로컬 실사 영상(I2V) 생성 (`BlockSwap` 등 10종) | ✅ Pass 3 (액션) |
+| **`ComfyUI-WanVideoWrapper`** | **`Wan 2.2 TI2V 5B`** 로컬 실사 영상(I2V) 생성 (`shift=8.0, cfg=3.5, steps=22`) | ✅ Pass 3 (액션) |
 | **`ComfyUI-GGUF`** | 양자화 GGUF 모델(`Q4_K_M` 등) 로더 — 8GB VRAM 절약 | ✅ Pass 3 (액션) |
-| **`ComfyUI-VideoHelperSuite`** | 영상 입출력 (`VHS_LoadVideoPath`, `VHS_VideoCombine` MP4 저장) | ✅ Pass 3 공통 |
+| **`ComfyUI-VideoHelperSuite`** | 영상 입출력 (`VHS_LoadVideoPath`, `VHS_VideoCombine` MP4 저장) | ✅ Pass 3·4 공통 |
+| **`ComfyUI-Frame-Interpolation`** | **`Practical-RIFE` (MIT, `RIFE VFI` / `rife49.pth`)** 24→48fps 프레임 보간 | ✅ Pass 4 |
 | **`ComfyUI-KJNodes`** | 이미지 리사이즈·마스크·파이프라인 보조 유틸 노드 | ⚪ 보조 설치됨 |
 | **`ComfyUI-See-through`** | 투명 배경/레이어 분리 (캐릭터·배경 분리 합성용) | ⚪ 대기/선택 |
 | **`ComfyUI-Manager`** | 웹 UI 안에서 노드 설치·업데이트·상태 관리 | 🛠️ 관리용 |
 | **`sd-webui-prompt-postprocessor`** | 프롬프트 문법 호환/후처리 보조 | ⚪ 대기/선택 |
 
 > [!NOTE]
-> `CheckpointLoaderSimple`, `KSampler`, `VAEDecode`, `Canny`, `SetUnionControlNetType`, `ControlNetApplyAdvanced`, `SaveImage` 등은 **ComfyUI 기본(코어) 내장 노드**입니다.
+> `CheckpointLoaderSimple`, `KSampler`, `VAEDecode`, `Canny`, `SetUnionControlNetType`, `ControlNetApplyAdvanced`, `UpscaleModelLoader`, `ImageUpscaleWithModel`, `SaveImage` 등은 **ComfyUI 기본(코어) 내장 노드**입니다.
+> **Pass 4 업스케일 모델 (`models/upscale_models/`)**: `4x-UltraSharp.pth` (`63.9 MB`, 실사용) · `RealESRGAN_x4plus_anime_6B.pth` (`17.1 MB`, 2D 확장용) 설치 완료.
 
 ### ComfyUI `v0.3.14` 호환 패치 기록 (`ComfyUI-WanVideoWrapper`)
 코어 업그레이드 없이 기존 노드(`IPAdapter`, `Impact`, `LivePortrait`) 안정성을 유지하기 위해 아래 3개 파일에만 최소 폴백 패치를 적용함:
@@ -46,32 +49,30 @@ tags:
 
 ---
 
-## 2. AI 드라마 파이프라인 노드 흐름 (`drama/image_worker.py`)
+## 2. AI 드라마 3계층 파이프라인 (Antigravity → Nova AI HITL → 로컬 GPU 4-Pass)
 
 ```mermaid
 flowchart LR
-    subgraph P1["Pass 1 · 스틸 생성 (Triad)"]
-        A["CheckpointLoaderSimple\n(Juggernaut-XL v9)"] --> B["IPAdapterFaceID\n(Plus v2 · 거리별 강도 감쇠)"]
-        B --> C["ControlNetApplyAdvanced\n(Union ProMax + Canny)"]
-        C --> D["KSampler → VAEDecode"]
+    AGY["Antigravity\nepisode_spec.json\n(6-Slot·Motion Arc·Lock/Exclude)"] --> GUARD["drama/license_guard.py\n한국 상업 라이선스 감사"]
+    subgraph SA["Stage A · 주간 HITL 키프레임"]
+        GUARD --> P1["Pass 1 Triad\nJuggernaut-XL + FaceID + CN"]
+        P1 --> P2["Pass 2 Face + Hand\nface_yolov8m + hand_yolov8s"]
+        P2 --> P25["Pass 2.5 국소 수정\nInpaintCropAndStitch"]
+        P25 --> SHEET["연락지 PNG + 텔레그램 승인\n(/drama spec)"]
     end
-    subgraph P2["Pass 2 · 얼굴 마감"]
-        D --> E["FaceDetailer\n(face_yolov8m + SAM CPU)"]
-    end
-    subgraph P3["Pass 3 · 모션 (MP4)"]
-        E --> F["LivePortraitKJ\n(대화·표정 모션)"]
-        E --> G["Wan 2.2 TI2V 5B Q4_K_M\n(BlockSwap=14 · 액션 물리 I2V)"]
-        F --> H["VHS_VideoCombine"]
-        G --> H
+    subgraph SB["Stage B · /overnight 야간 무인 GPU"]
+        SHEET --> P3["Pass 3 모션\nWan 2.2 (shift=8.0, cfg=3.5)\n/ LivePortraitKJ"]
+        P3 --> P4["Pass 4 상업 마감\n4x-UltraSharp (1440x1080)\n+ Practical-RIFE (48fps)"]
+        P4 --> EV["FFmpeg 마스터링\n+ _evidence/ 저작권 증빙"]
     end
 ```
 
-### 8GB VRAM 안전 가드레일 (실측 검증)
-- `SAMLoader`: `device_mode="CPU"` 고정 (`AUTO` 시 FaceDetailer OOM 방지)
-- `Wan 2.2 TI2V 5B Q4_K_M` (`3.20 GB`) + `Wan2_2_VAE_bf16` (`1.31 GB`) + `umt5-xxl-enc-fp8_e4m3fn` (`6.27 GB`):
-  - `WanVideoBlockSwap(blocks_to_swap=14)` + `uMT5 device="cpu"` + `attention_mode="sdpa"`
-  - 단계 전환 시 `/free` VRAM 비우기, 종료 시 프로세스 트리 종료로 VRAM 즉시 반환
-- `IP-Adapter FaceID`: `wide(0.36 / end 0.42)` · `medium/over_shoulder(0.48 / end 0.54)` · `closeup(0.72 / end 0.75)` 자동 감쇠
+### 8GB VRAM · 한국 상업 라이선스 안전 가드레일 (실측 검증)
+- **한국 상업 제외/비상업 자동 차단 (`drama/license_guard.py`)**: `HunyuanVideo` · `FramePack` · `MiniMax H3` · `NoobAI` · `Qwen-Image-2.1` · `GIMM-VFI` · `ToonCrafter` 투입 시 `LicenseViolationError` 즉시 차단.
+- `SAMLoader`: `device_mode="CPU"` 고정 (`AUTO` 시 FaceDetailer OOM 방지), `insert` 인물 컷에도 얼굴 검출 시 자동 FaceDetailer 적용 + `enable_hand_detailer=True` 컷에 `hand_yolov8s.pt` 자동 실행.
+- `Wan 2.2 TI2V 5B Q4_K_M` (`shift=8.0, cfg=3.5, steps=22, 4n+1 프레임, <=95단어 프롬프트 압축`): `WanVideoBlockSwap(14)` + `uMT5 CPU` + `sdpa`.
+- **Pass 4 (`4x-UltraSharp` → `1440×1080` → `RIFE VFI` `rife49.pth` `bfloat16` `scale_factor=0.5` `batch_size=1`)**: `49f` 업스케일 후 보간 순서로 RAM/VRAM 절감 (`1440×1080 @ 48fps`, `97f` 실측 OOM 0건).
+- **B안 격리 최신 ComfyUI 준비 (`drama/setup_comfyui_b_isolated.ps1`)**: `C:\Users\USER\Desktop\ComfyUI_B_Latest` (`:8189`)에 `extra_model_paths.yaml` (기존 모델 **0 GB 중복 공유**) 구성 완료. 필요 시 `-InstallLatestCore -Download2D -DownloadSeedVR2` 스위치로 `Anima 2B` / `Illustrious XL v2.0` / `SeedVR2 3B FP8` 즉시 확장 가능.
 
 ---
 
@@ -106,15 +107,17 @@ cd "C:\Users\USER\Desktop\ComfyUI_windows_portable"
 
 기본 경로: `C:\Users\USER\Desktop\ComfyUI_windows_portable\ComfyUI\user\default\workflows\`
 
-### A. 노바 AI 드라마 파이프라인 (API 포맷 · 4종)
+### A. 노바 AI 드라마 파이프라인 (API 포맷 · 6종)
 > *열기 팁*: `Settings → Enable Dev mode Options`를 켜면 정확한 파라미터 그대로 열립니다.
 
 | 파일명 | 노드 수 | 설명 |
 | :--- | :---: | :--- |
 | `NovaDrama_01_Triad_Pass1_API.json` | `15` | Juggernaut-XL v9 + FaceID Plus v2 + ControlNet Union Canny |
-| `NovaDrama_02_FaceDetailer_Pass2_API.json` | `8` | `face_yolov8m.pt` + `SAM (CPU)` + `FaceDetailer (denoise 0.22)` |
+| `NovaDrama_02_FaceDetailer_Pass2_API.json` | `8` | `face_yolov8m.pt` / `hand_yolov8s.pt` + `SAM (CPU)` + `FaceDetailer` |
 | `NovaDrama_03_LivePortrait_API.json` | `8` | `LivePortraitKJ` 발화·표정 모션 (`lip_zero=False`, `d5.mp4`) |
-| `NovaDrama_04_Wan22_5B_I2V_API.json` | `12` | `Wan 2.2 TI2V 5B Q4_K_M` + `BlockSwap(14)` + `uMT5 CPU` |
+| `NovaDrama_04_Wan22_5B_I2V_API.json` | `12` | `Wan 2.2 TI2V 5B Q4_K_M` (`shift=8.0, cfg=3.5, steps=22, BlockSwap=14`) |
+| `NovaDrama_05_InpaintCropStitch_API.json` | `11` | `InpaintCropImproved` + `KSampler` + `InpaintStitchImproved` 국소 수정 |
+| `NovaDrama_06_Pass4_Upscale_RIFE_API.json` | `6` | `4x-UltraSharp` (`1440×1080`) + `Practical-RIFE` (`rife49.pth` 48fps) |
 
 ### B. 기존 세레나 세팅 워크플로우 (그래프 포맷 · 8종)
 - `Serena_Character_Consistency_FaceID_v3.json` (`40.2 KB`) — FaceID 기반 캐릭터 일관성 v3
@@ -131,6 +134,8 @@ cd "C:\Users\USER\Desktop\ComfyUI_windows_portable"
 
 ---
 
-## 6. 현재 상태 메모 (2026-12-25)
-- `ref_01_remake` (`4:3` 18컷, `60.36초`, Wan 2.2 물리 모션 5컷 + LivePortrait 10컷)까지 실전 검증 완료
-- **영상 퀄리티는 보류 상태** (추후 재개 시 `cut_08` 원거리 3인 얼굴 뭉개짐 개선·`cut_07` 상단 크롭 여유 확보 등 진행)
+## 6. 현재 상태 메모 (2026-12-26)
+- **Phase 7 (B안 실사 고도화 + 격리 최신 환경 준비) 1차 완료 & 3컷 실측 검증 통과**:
+  - `ref_01_remake` (`cut_04` 짐 싸기 · `cut_08` 은행 3인 · `cut_17` 재무 손+펜) Before(`640×480 @ 24fps`) → After(`1440×1080`, `4x-UltraSharp` + `cut_17` `Practical-RIFE` `48fps` `97f` 실측 검증, `COMFYUI_STILL_ALIVE=False`).
+  - 텔레그램 `/drama spec` (Stage A 연락지 HITL 승인) ↔ `/overnight` (`drama_stage_b:` 야간 무인 GPU 큐) + `_evidence/` 한국 저작권 증빙 아카이빙 가동.
+  - 실사 테스트 결과 검토 후 필요 시 `drama/setup_comfyui_b_isolated.ps1 -InstallLatestCore -Download2D -DownloadSeedVR2`로 2D 애니(`Anima 2B` / `Illustrious XL v2.0`)·`SeedVR2` 즉시 확장 가능.
