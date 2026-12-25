@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-25
+updated: 2026-12-26
 source: "G:\내 드라이브\AI_Supercomputer\SYSTEM_OPERATION_GUIDE.md"
 type: 실행자산
 tags:

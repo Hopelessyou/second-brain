@@ -14,7 +14,7 @@ tags:
 
 > **최종 업데이트**: `2026-12-25` | **설치 경로**: `C:\Users\USER\Desktop\ComfyUI_windows_portable`  
 > **실행 환경**: `ComfyUI v0.3.14` · `RTX 4060 Laptop GPU (8GB VRAM)` · `32GB RAM` · 웹 UI `http://127.0.0.1:8188`  
-> **관련 문서**: [[NOVA_UPGRADE_LOG]] · [[NOVA_SYSTEM_GUIDE]] · [[36_ComfyUI_고도화_삼위일체노드_얼굴교체_실사영상_8GB전략]] · [[14_힉스필드_숏드라마_ClaudeMCP_제작가이드]]
+> **관련 문서**: [[NOVA_UPGRADE_LOG]] · [[NOVA_SYSTEM_GUIDE]] · [[36_ComfyUI_고도화_삼위일체노드_얼굴교체_실사영상_8GB전략]] · [[37_PixAI_아키텍처_ComfyUI_대체구축_한국TCO_라이선스_레퍼런스가이드]] · [[14_힉스필드_숏드라마_ClaudeMCP_제작가이드]]
 
 ---
 
