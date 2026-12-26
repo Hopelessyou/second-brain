@@ -9,7 +9,7 @@ tags:
 
 > 상위 허브: [[00_HOME_대시보드]] | RTX 4060/맥미니 로컬 추론, 파인튜닝, 클라우드↔로컬 라우팅으로 토큰 비용과 런웨이를 방어하는 교차 지식 허브.
 
-## 🔗 연결된 교차 지식 (29건)
+## 🔗 연결된 교차 지식 (33건)
 - `[01_ai_agents]` [[16_로컬AI_파인튜닝_AI직원_만들기|내 지식을 배우는 AI 직원 만들기 · 로컬 AI 파인튜닝 (시즌2 EP.3)]]
 - `[01_ai_agents]` [[17_로컬AI_음성복제_Qwen3_TTS|10초 녹음으로 내 목소리를 복제하는 음성 AI, 사용료 0원으로 만들기 · 로컬 AI]]
 - `[01_ai_agents]` [[21_앤트로픽_단일루프_통합_서브에이전트_최적화|Anthropic이 말하는 에이전트가 더 이상 필요 없는 이유 (지금 바로 확인하세요)]]
@@ -21,6 +21,9 @@ tags:
 - `[01_ai_agents]` [[49_로컬AI_활용_전분야생태계_성능튜닝_ComputerUse_완벽가이드|로컬 AI 활용 완벽 가이드 — 전 분야 생태계·모델 추천·성능 튜닝·로컬 Computer Use]]
 - `[01_ai_agents]` [[51_제미나이4_NEON_2주실사용_안티그래비티_huddle_멀티에이전트|(시즌 4) 제미나이 NEON 2주 실사용 후기 + Antigravity CLI(agy) · huddle 멀티에이전트 가이드]]
 - `[01_ai_agents]` [[53_앤트로픽_하네스경량화_Unhobbling_CLAUDEmd_prompt_audit|Anthropic 하네스 경량화 (Unhobbling Agent Harnesses) — CLAUDE.md 80% 삭제·9대 안티패턴·prompt-audit]]
+- `[01_ai_agents]` [[58_로컬AI_과장검증_7대고도화아키텍처_HP_OMEN_최적화가이드|로컬 AI는 왜 유튜브처럼 빠르고 똑똑하지 않을까: 과장 검증, 실전 고도화 아키텍처, 벤치마크 총정리 및 HP OMEN 최적화 실행 가이드]]
+- `[01_ai_agents]` [[61_로컬AI_고도화방안_자비JABI_노바v3_안티그래비티_하이브리드설계서|ai 고도화 방안 구체적으로 정리]]
+- `[01_ai_agents]` [[62_제미나이태스크_한국무료개방_워크스페이스자동화_실전프롬프트3종|gemini미쳤다..! 재미나이비서 무료로 한국에서 풀렸습니다. 한국포함 6개국가만 무료~!]]
 - `[02_monetization_youtube]` [[08_AI_1인기업_자동화_비용최적화|2023년부터 직접 다 해본 AI 1인 기업 자동화 · THE FOUNDER EP.1]]
 - `[02_monetization_youtube]` [[09_역사다큐_모션그래픽_유튜브자동화|대본만 넣으면 역사 다큐 모션그래픽 자동 완성! 클로드·코덱스 유료 구독 없이 만드는 법 · 무료 배포]]
 - `[02_monetization_youtube]` [[22_구글플로우_Omni12_AI영상제작_투트랙수익화|구글 플로우 하나로 6억뷰 AI 영상 만드는 법 전부 공개 (무료 자료 제공) · #제미나이 #플로우 #ai영상제작]]
@@ -30,6 +33,7 @@ tags:
 - `[02_monetization_youtube]` [[33_ComfyUI_응용_2D캐릭터리디자인_3D입체캐릭터_자동리깅|ComfyUI 응용 가이드 — 2D 캐릭터 리디자인·3D 입체 캐릭터 제작·자동 리깅]]
 - `[02_monetization_youtube]` [[36_ComfyUI_고도화_삼위일체노드_얼굴교체_실사영상_8GB전략|ComfyUI 고도화: 삼위일체 분리 제어 · 얼굴 교체 · 실사 영상 · RTX 4060 8GB 전략]]
 - `[02_monetization_youtube]` [[37_PixAI_아키텍처_ComfyUI_대체구축_한국TCO_라이선스_레퍼런스가이드|PixAI 아키텍처 해부 · ComfyUI 1:1 대체 구축 · 한국 TCO/라이선스 · 고품질 영상 레퍼런스 가이드]]
+- `[02_monetization_youtube]` [[41_14년차개발자_AI게임3종출시_수익광고비_실측회고|14-Year Dev Laid Off: I Shipped 3 Games With AI (Full Revenue & Ad Spend Revealed)]]
 - `[04_health_fitness]` [[08_초가성비_분리대두단백_ISP_식단관리|트레이너 사이에서 난리남]]
 - `[05_hardware_env]` [[08_구형스마트폰_Termux_무료_홈서버|서랍 속 안 쓰는 폰으로 홈서버를 만들어봤습니다 (추가 비용 0원)]]
 - `[05_hardware_env]` [[11_HDMI_더미플러그_헤드리스_무인자동화|모니터 없이 24시간 일하는 컴퓨터의 비밀? #HDMI더미플러그 #AI자동화]]

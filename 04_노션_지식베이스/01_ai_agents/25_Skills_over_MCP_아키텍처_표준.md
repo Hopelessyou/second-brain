@@ -105,7 +105,7 @@ merged_urls:
 ---
 
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
-- **소속 허브**: [[MOC_01_AI에이전트_자동화]] · [[개념_하네스_에이전트루프]] · [[개념_무인자동화_가드레일]]
+- **소속 허브**: [[MOC_01_AI에이전트_자동화]] · [[개념_하네스_에이전트루프]]
 - [[21_앤트로픽_단일루프_통합_서브에이전트_최적화|Anthropic이 말하는 에이전트가 더 이상 필요 없는 이유 (지금 바로 확인하세요)]]
 - [[20_오버나잇_자율코딩_스킬_overnight|내가 빠져야 AI가 밤새 일합니다 (스킬 포함)]]
 - [[53_앤트로픽_하네스경량화_Unhobbling_CLAUDEmd_prompt_audit|Anthropic 하네스 경량화 (Unhobbling Agent Harnesses) — CLAUDE.md 80% 삭제·9대 안티패턴·prompt-audit]]
