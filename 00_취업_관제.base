@@ -1,0 +1,92 @@
+filters:
+  and:
+    - file.ext == "md"
+    - or:
+        - file.inFolder("06_취업_실행")
+        - file.inFolder("04_노션_지식베이스/06_career_job")
+formulas:
+  dday_num: 'if(due_date, (date(due_date) - today()).days, "")'
+  dday_label: 'if(due_date, if((date(due_date) - today()).days < 0, "⚠️ D+" + ((today() - date(due_date)).days).toString(), if((date(due_date) - today()).days == 0, "🔥 D-Day", "D-" + ((date(due_date) - today()).days).toString())), "-")'
+properties:
+  file.name:
+    displayName: "문서"
+  note.company:
+    displayName: "기업 / 대상"
+  note.role:
+    displayName: "타겟 직무"
+  note.apply_status:
+    displayName: "진행 단계"
+  note.priority:
+    displayName: "우선순위"
+  note.due_date:
+    displayName: "목표일"
+  formula.dday_label:
+    displayName: "D-Day"
+  note.channel:
+    displayName: "채널"
+  note.quality_score:
+    displayName: "품질점수"
+  note.urgency:
+    displayName: "시급도"
+views:
+  - type: table
+    name: "📋 취업 실행 & 지원 트래커"
+    filters:
+      and:
+        - file.inFolder("06_취업_실행")
+        - type == "취업실행"
+    order:
+      - file.name
+      - company
+      - role
+      - apply_status
+      - priority
+      - due_date
+      - formula.dday_label
+      - channel
+    sort:
+      - property: priority
+        direction: ASC
+      - property: due_date
+        direction: ASC
+  - type: kanban
+    name: "🗂️ 전형 단계별 보드"
+    filters:
+      and:
+        - file.inFolder("06_취업_실행")
+        - type == "취업실행"
+    groupBy:
+      property: note.apply_status
+      direction: ASC
+    groupOrder:
+      - 진행중
+      - 서류준비
+      - 지원완료
+      - 과제전형
+      - 면접예정
+      - 면접완료
+      - 합격
+    order:
+      - file.name
+      - company
+      - priority
+      - due_date
+  - type: table
+    name: "📚 취업 핵심 지식 플레이북"
+    filters:
+      and:
+        - file.inFolder("04_노션_지식베이스/06_career_job")
+    order:
+      - file.name
+      - title
+      - quality_score
+      - importance
+      - urgency
+      - tags
+    sort:
+      - property: quality_score
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      quality_score: Average

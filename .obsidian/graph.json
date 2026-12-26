@@ -4,7 +4,7 @@
   "showTags": false,
   "showAttachments": false,
   "hideUnresolved": false,
-  "showOrphans": false,
+  "showOrphans": true,
   "collapse-color-groups": false,
   "colorGroups": [
     {
@@ -29,10 +29,17 @@
       }
     },
     {
-      "query": "path:04_노션_지식베이스/06_career_job",
+      "query": "path:06_취업_실행 OR path:04_노션_지식베이스/06_career_job",
       "color": {
         "a": 1,
         "rgb": 16281969
+      }
+    },
+    {
+      "query": "path:00_Inbox OR path:_templates",
+      "color": {
+        "a": 1,
+        "rgb": 16569636
       }
     },
     {
@@ -95,6 +102,6 @@
   "repelStrength": 12.5,
   "linkStrength": 0.85,
   "linkDistance": 210,
-  "scale": 0.30845426390602876,
+  "scale": 0.85,
   "close": false
 }

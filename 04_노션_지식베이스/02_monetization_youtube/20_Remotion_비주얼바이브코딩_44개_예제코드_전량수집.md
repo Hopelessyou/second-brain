@@ -139,7 +139,7 @@ npm install remotion @remotion/transitions @remotion/effects @remotion/light-lea
 ---
 
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
-- **소속 허브**: [[MOC_02_수익화_유튜브_블로그]] · [[개념_유튜브_쇼츠_영상자동화]]
+- **소속 허브**: [[MOC_02_수익화_유튜브_블로그]] · [[개념_유튜브_쇼츠_영상자동화]] · [[개념_콘텐츠_OSMU_파이프라인]]
 - [[21_Remotion_영상바이브코딩_3대모델비교_가이드|바이브코딩으로 영상 만들기, 예제 44개 코드까지 무료로 드립니다 · 클로드 vs GPT vs 제미나이]]
 - [[35_클로드코드_html_plan_화면미리보기_플러그인|글자로 된 계획은 이제 그만! Claude Code 화면 미리보기 플러그인]]
 - [[44_AI디자인_taste_skill_cook_자율시각채점루프_11원칙|AI 디자인 11원칙 & cook/taste-skill — 시각 레퍼런스·정량 기준·제로 컨텍스트 채점 루프]]
