@@ -144,6 +144,18 @@ flowchart TB
 - **실사 3컷 Before vs After 실측 (`ref_01_remake` `cut_04`/`cut_08`/`cut_17`)**:
   - Before `640×480 @ 24fps` → After **`1440×1080`** (`cut_04` `814KB`, `cut_08` `1,919KB`, `cut_17` `4x-UltraSharp + RIFE 48fps 97f` `234.5s` 실측 OOM 0건, `COMFYUI_STILL_ALIVE=False`), `pytest tests/test_drama.py -q` **8/8 통과**
 
+### ✅ Phase 7-b — 30컷 호흡형 스틸 FX · 감정별 TTS · 2D 웹툰(`Illustrious-XL v2.0`) 비교 실측 (2026-12-26)
+- **30컷 분할 & `relaxed` 스틸 FX ([assembler.py](file:///G:/내%20드라이브/nova-assistant/drama/assembler.py), [script_engine.py](file:///G:/내%20드라이브/nova-assistant/drama/script_engine.py))**:
+  - AI 영상 모션(Wan 2.2 / LivePortrait)은 보류(기존 파일 보존), `ref_01_remake` `ep_01`을 **`18컷 → 30컷`**으로 분할(`_bak_18cut/` 백업, 상한 `28→36`).
+  - `prefer_still_only=True, pacing_mode="relaxed"` 추가: 패딩 `0.38s/0.60s`, 최소 `1.60s`, 줌 `1.00→1.06`·무플래시·무쉐이크, BGM `0.16` → `ep_01_FINAL.mp4` (`70.7초`, 평균 `2.36초/컷`).
+- **음성 감정 개선 A+B ([tts_worker.py](file:///G:/내%20드라이브/nova-assistant/drama/tts_worker.py), [models.py](file:///G:/내%20드라이브/nova-assistant/drama/models.py))**:
+  - A안: `EMOTION_TTS_PROFILES`로 `calm/shock/angry/smirk/sad`별 `rate/pitch/EQ` 동적 차등 적용 + `hero`를 `pitch` 지원 `ko-KR-InJoonNeural`로 전환 (`ref_01_remake/character_bible.json`).
+  - B안: `Character.emotion_refs` 감정별 레퍼런스 슬롯 + `drama/setup_qwen3_tts.ps1` 격리 설치 스크립트 + `drama_projects/_shared/voice_refs/README_KO.md` 추가 (`pytest tests/test_drama.py -q` **8/8 통과**).
+- **2D 웹툰 트랙 (`office_revenge_2d`, `Illustrious-XL-v2.0.safetensors` `6.46 GB`, OpenRAIL-M)**:
+  - `drama/download_2d_model.ps1` & `drama/render_2d_characters.py` 추가, 단부루 태그 최적화로 **4인 캐릭터 시트(`2d_character_sheet.png`) 화풍 통일 완료**.
+  - `ep_01` **12컷 파일럿(`42.85초`, `relaxed` 스틸 FX)** 실측 완료 (`cut_08` 은행원·`cut_10` 회의실 서류 더미 재생성 포함, 컷당 `~23초`).
+  - 실사 vs 2D 6대 장면 1:1 비교 시트 검증 완료 (`real_vs_2d_compare.png`).
+
 ---
 
 ## 4. 노바 보유 자율 도구 19종 매트릭스

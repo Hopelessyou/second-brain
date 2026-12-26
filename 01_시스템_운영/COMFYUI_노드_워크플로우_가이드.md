@@ -134,8 +134,22 @@ cd "C:\Users\USER\Desktop\ComfyUI_windows_portable"
 
 ---
 
-## 6. 현재 상태 메모 (2026-12-26)
-- **Phase 7 (B안 실사 고도화 + 격리 최신 환경 준비) 1차 완료 & 3컷 실측 검증 통과**:
-  - `ref_01_remake` (`cut_04` 짐 싸기 · `cut_08` 은행 3인 · `cut_17` 재무 손+펜) Before(`640×480 @ 24fps`) → After(`1440×1080`, `4x-UltraSharp` + `cut_17` `Practical-RIFE` `48fps` `97f` 실측 검증, `COMFYUI_STILL_ALIVE=False`).
-  - 텔레그램 `/drama spec` (Stage A 연락지 HITL 승인) ↔ `/overnight` (`drama_stage_b:` 야간 무인 GPU 큐) + `_evidence/` 한국 저작권 증빙 아카이빙 가동.
-  - 실사 테스트 결과 검토 후 필요 시 `drama/setup_comfyui_b_isolated.ps1 -InstallLatestCore -Download2D -DownloadSeedVR2`로 2D 애니(`Anima 2B` / `Illustrious XL v2.0`)·`SeedVR2` 즉시 확장 가능.
+## 6. 현재 상태 메모 (2026-12-26 최종)
+- **실사 트랙 (`ref_01_remake`, `Juggernaut-XL v9`)**:
+  - Phase 7 `Wan 2.2` (`shift=8.0, cfg=3.5`) + Pass 4 (`4x-UltraSharp` `1440×1080` + `Practical-RIFE` `48fps` `97f`) 실측 검증 완료 (`COMFYUI_STILL_ALIVE=False`).
+  - **영상 모션은 현재 보류**하고, **18컷 → 30컷 분할 + `relaxed` 호흡형 스틸 FX** (`prefer_still_only=True, pacing_mode="relaxed"`, 컷 패딩 `0.38s/0.60s`, 최소 `1.6s`, 줌 `1.00→1.06`·무플래시·무쉐이크, BGM `0.16`, `70.7초`) 적용 완료.
+  - **음성 개선**: `edge-tts` **`cut.emotion` 동적 속도·피치·EQ 차등 적용** (`calm/shock/angry/smirk/sad`, 주인공 `ko-KR-InJoonNeural` 전환) + **`Qwen3-TTS` 감정별 레퍼런스 슬롯(`emotion_refs`)** 및 격리 설치 스크립트(`drama/setup_qwen3_tts.ps1`) 준비 완료.
+- **2D 웹툰 트랙 (`office_revenge_2d`, `Illustrious-XL-v2.0.safetensors` `6.46 GB`, OpenRAIL-M 상업 허용)**:
+  - 단부루 태그 최적화(`CHARACTER_TAGS`)로 **4인 캐릭터 시트 통일(`hero`, `finance_staff`, `junior`, `chairman`)** + **12컷 파일럿(`ep_01_FINAL.mp4`, `42.85초`, `relaxed` 스틸 FX)** 실측 완료 (`cut_08` 은행원·`cut_10` 서류 더미 재생성 포함).
+- **실사 vs 2D 실측 비교 요약**:
+
+| 항목 | 실사 (`Juggernaut-XL v9`) | 2D 웹툰 (`Illustrious-XL v2.0`) |
+| :--- | :---: | :---: |
+| **스틸 생성 속도** | `~45~60초` (Pass 1+2) | **`~23초` (2배↑ 빠름)** |
+| **얼굴 일관성** | **상** (`FaceID Plus v2`) | 중 (2D 전용 얼굴 고정 미적용) |
+| **감정·표정 전달력** | 중 (절제된 드라마 톤) | **상** (`junior`·`chairman` 만화적 임팩트) |
+| **AI 위화감·왜곡** | 영상화 시 큼 (스틸 FX 양호) | **하** (스틸 FX 기준 어색함 최소) |
+| **상업 라이선스** | OpenRAIL++-M (허용) | OpenRAIL-M (허용) |
+
+- **신규 스크립트·가이드**: `drama/download_2d_model.ps1` · `drama/render_2d_characters.py` · `drama/setup_qwen3_tts.ps1` · `drama_projects/_shared/voice_refs/README_KO.md`
+- **다음 재개 시 선택 포인트**: 실사(`30컷 relaxed 스틸 FX`) vs 2D(`Illustrious-XL v2.0`) 중 주력 트랙 확정 후 기본 파이프라인 고정, 필요 시 `Qwen3-TTS` 본인 3~10초 샘플 연동 또는 `setup_comfyui_b_isolated.ps1` `:8189` 확장.
