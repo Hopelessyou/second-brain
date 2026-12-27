@@ -156,6 +156,12 @@ flowchart TB
   - `ep_01` **12컷 파일럿(`42.85초`, `relaxed` 스틸 FX)** 실측 완료 (`cut_08` 은행원·`cut_10` 회의실 서류 더미 재생성 포함, 컷당 `~23초`).
   - 실사 vs 2D 6대 장면 1:1 비교 시트 검증 완료 (`real_vs_2d_compare.png`).
 
+### ✅ Phase 8 — Hermes-style 자가 학습 폐루프 (`hermes_loop.py`) 이식 (2026-12-27)
+- **bounded 마크다운 영구 메모리 (`MEMORY.md` · `USER.md`)**: `memory/` 폴더에 상한(`2,200 / 1,600자`, FIFO 트림)·중복 방지 저장, **0토큰 키워드 휴리스틱 자동 넛지**(취향·규칙·환경 신호 감지 시에만 백그라운드 LLM 추출).
+- **동적 `SKILL.md` 자가 생성 & 지연 로딩 (`skills/<slug>/SKILL.md`)**: 프롬프트에는 1줄 요약 목차(`<=800자`)만 주입하고 `/skill <이름>` 실행 시 해당 본문만 로드 + `usage_count` 자동 누적.
+- **텔레그램 명령 4종 추가 ([bot.py](file:///G:/내%20드라이브/nova-assistant/bot.py))**: `/memory [show|add|user|clear]` · `/skills [list|show|delete]` · `/save_skill <이름> [설명]` · `/skill <이름> [요청]`.
+- **검증**: `pytest tests/test_hermes_loop.py -q` → **3 passed in 0.63s**.
+
 ---
 
 ## 4. 노바 보유 자율 도구 19종 매트릭스
