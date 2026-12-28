@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-28
+updated: 2026-12-29
 source: "G:\내 드라이브\nova-assistant\NOVA_SYSTEM_GUIDE.md"
 type: 실행자산
 tags:
