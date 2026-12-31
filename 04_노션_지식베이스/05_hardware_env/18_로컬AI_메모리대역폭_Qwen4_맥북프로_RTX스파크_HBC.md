@@ -87,6 +87,6 @@ flowchart TD
 
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
 - **소속 허브**: [[MOC_05_하드웨어_로컬AI환경]] · [[개념_로컬AI_비용최적화]]
+- [[64_RTX3060_Qwen4_35B_A3B_Amperite_OpenCode_자동설치구동|RTX 3060 도 엄청 빠르다! QWEN4 35B A3B 설치부터 구동까지 AI에게 시켰습니다.]]
+- [[26_라데온_로컬AI_Qwen4_35B_Radiance_텐서병렬_벤치마크|라데온도 로컬AI 됩니다! QWEN4-35B 텐서 병렬 성능은? (9060XT · 9070 · 9070XT · R9700)]]
 - [[14_맥미니_AI홈서버_가성비_원격연결|ai 홈서버 맥 미니]]
-- [[41_로컬AI_내컴퓨터로_AI만들기_Ollama_LMStudio_아키텍처|로컬 AI · 내 컴퓨터로 AI 만들기 (llama.cpp · Ollama · LM Studio · RAG 아키텍처)]]
-- [[21_맥미니_로컬AI_MLX전영역_24시간자동화_B2B수익화_ROI설계|맥 미니 로컬 AI 활용·자동화·수익화 심층 설계 — Apple MLX 8대 영역 · 5층 무인 스택 · B2B ROI 손익분기]]

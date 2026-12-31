@@ -14,7 +14,7 @@ tags:
 - [[NOVA_SYSTEM_GUIDE]]
 - [[NOVA_UPGRADE_LOG]]
 
-## 🔗 연결된 교차 지식 (33건)
+## 🔗 연결된 교차 지식 (35건)
 - `[01_ai_agents]` [[21_앤트로픽_단일루프_통합_서브에이전트_최적화|Anthropic이 말하는 에이전트가 더 이상 필요 없는 이유 (지금 바로 확인하세요)]] — `94점` 🔥 즉시적용
 - `[01_ai_agents]` [[28_제미나이4_사고수준_모델비교_가이드|제미나이 4 사고 수준, Low부터 Xhigh까지 뭐가 다를까 — Argon·Hydrogen·Neon 비교]] — `93점` 🔥 즉시적용
 - `[05_hardware_env]` [[14_맥미니_AI홈서버_가성비_원격연결|ai 홈서버 맥 미니]] — `91점` 📌 참고보관
@@ -35,12 +35,14 @@ tags:
 - `[05_hardware_env]` [[20_원격홈서버_맥미니_N100_Tailscale_herdr_1인AI작업환경|노트북 하나로 집 서버 2대 굴리는 1인 개발자의 AI 작업환경 풀공개]] — `83점` 🔥 즉시적용
 - `[02_monetization_youtube]` [[33_ComfyUI_응용_2D캐릭터리디자인_3D입체캐릭터_자동리깅|ComfyUI 응용 가이드 — 2D 캐릭터 리디자인·3D 입체 캐릭터 제작·자동 리깅]] — `83점` 📌 참고보관
 - `[02_monetization_youtube]` [[41_14년차개발자_AI게임3종출시_수익광고비_실측회고|14-Year Dev Laid Off: I Shipped 3 Games With AI (Full Revenue & Ad Spend Revealed)]] — `82점` 📌 참고보관
+- `[05_hardware_env]` [[26_라데온_로컬AI_Qwen4_35B_Radiance_텐서병렬_벤치마크|라데온도 로컬AI 됩니다! QWEN4-35B 텐서 병렬 성능은? (9060XT · 9070 · 9070XT · R9700)]] — `80점` 📌 참고보관
 - `[02_monetization_youtube]` [[27_노트북LM_스티치_AI스튜디오_0원_음성AI서비스_구축|발음 채점 음성 AI 서비스 0원 구축 22분 워크플로우 (노트북LM · 스티치 · AI 스튜디오)]] — `78점` 📌 참고보관
 - `[01_ai_agents]` [[51_제미나이4_NEON_2주실사용_안티그래비티_huddle_멀티에이전트|(시즌 4) 제미나이 NEON 2주 실사용 후기 + Antigravity CLI(agy) · huddle 멀티에이전트 가이드]] — `78점` 🔥 즉시적용
 - `[05_hardware_env]` [[08_구형스마트폰_Termux_무료_홈서버|서랍 속 안 쓰는 폰으로 홈서버를 만들어봤습니다 (추가 비용 0원)]] — `77점` 📌 참고보관
 - `[02_monetization_youtube]` [[09_역사다큐_모션그래픽_유튜브자동화|대본만 넣으면 역사 다큐 모션그래픽 자동 완성! 클로드·코덱스 유료 구독 없이 만드는 법 · 무료 배포]] — `77점` 📌 참고보관
 - `[01_ai_agents]` [[40_로컬AI_모델합성_SLERP_사카나AI_DARE_실습|무료 AI 두뇌 2개를 합쳤더니 진화했습니다, AI 모델 합성 실습 (Sakana AI · DARE · SLERP)]] — `77점` 📌 참고보관
 - `[01_ai_agents]` [[41_로컬AI_내컴퓨터로_AI만들기_Ollama_LMStudio_아키텍처|로컬 AI · 내 컴퓨터로 AI 만들기 (llama.cpp · Ollama · LM Studio · RAG 아키텍처)]] — `77점` 📌 참고보관
+- `[01_ai_agents]` [[64_RTX3060_Qwen4_35B_A3B_Amperite_OpenCode_자동설치구동|RTX 3060 도 엄청 빠르다! QWEN4 35B A3B 설치부터 구동까지 AI에게 시켰습니다.]] — `77점` 📌 참고보관
 - `[04_health_fitness]` [[08_초가성비_분리대두단백_ISP_식단관리|트레이너 사이에서 난리남]] — `76점` 🔥 즉시적용
 - `[05_hardware_env]` [[12_ZKVM_하드웨어_원격제어_KVM_over_IP|컴퓨터 수리기사가 싫어한다는 장비의 정체]] — `76점` 📌 참고보관
 - `[05_hardware_env]` [[23_ESP32_포켓자비스_3중폴백_3단프롬프트_구현가이드|building jarvis in your pocket]] — `76점` 📌 참고보관
