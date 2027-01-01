@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "B (55~69)"
 quality_score: 66
 urgency: "🧊 장기교양"
-updated: 2027-01-01
+updated: 2027-01-02
 tags:
   - 라이프보관
   - XR글래스

@@ -1,5 +1,5 @@
 ---
-updated: 2027-01-01
+updated: 2027-01-02
 source: "G:\내 드라이브\AI_Supercomputer\00_Obsidian_Vault\노트북_AI_자동화_전수조사_보고서.md"
 type: 실행자산
 tags:
