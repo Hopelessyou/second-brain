@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "C (40~54)"
 quality_score: 54
 urgency: "🧊 장기교양"
-updated: 2027-01-02
+updated: 2027-01-03
 tags:
   - 라이프보관
   - 뜨개질

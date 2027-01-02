@@ -6,7 +6,7 @@ type: 라이프보관
 importance: "B (55~69)"
 quality_score: 62
 urgency: "📌 참고보관"
-updated: 2027-01-02
+updated: 2027-01-03
 tags:
   - 라이프보관
   - 라이프스타일
