@@ -128,4 +128,4 @@ ChatGPT 웹사이트 → 설정(Settings) → 좌측 플러그인 탭
 - **소속 허브**: [[MOC_01_AI에이전트_자동화]] · [[개념_하네스_에이전트루프]]
 - [[25_Skills_over_MCP_아키텍처_표준|MCP 그만좀 죽여주세요. 업글되어 돌아 왔다. - Skills over MCP 파헤치기]]
 - [[46_AI에이전트_입문아키텍처_영업리드보강_n8n_Python_MCP|AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent]]
-- [[14_챗지피티_Dots_24시간_개인비서|컴퓨터가 꺼져도 24시간 굴려지는 개인비서 ㄷㄷ 챗GPT에서 만든 Dots 사용기!]]
+- [[42_힉스필드_숏드라마스튜디오_4화제작_크레딧실측_MCP비교|우리 게임 캐릭터로 AI 숏드라마를 만들어 봤습니다 (힉스필드 숏 드라마 스튜디오 사용법)]]

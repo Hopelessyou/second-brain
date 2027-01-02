@@ -83,6 +83,6 @@ synced_at: "2026-12-12"
 
 ## 🔗 연관 지식 & 허브 (Auto-Linked)
 - **소속 허브**: [[MOC_02_수익화_유튜브_블로그]] · [[개념_하네스_에이전트루프]] · [[개념_유튜브_쇼츠_영상자동화]]
+- [[42_힉스필드_숏드라마스튜디오_4화제작_크레딧실측_MCP비교|우리 게임 캐릭터로 AI 숏드라마를 만들어 봤습니다 (힉스필드 숏 드라마 스튜디오 사용법)]]
 - [[24_안티그래비티_Qwen3TTS_쇼츠100퍼센트_자동화|캡컷 없이 유튜브 쇼츠 100% 자동화 (Antigravity · Qwen3-TTS · Higgsfield MCP)]]
 - [[33_1인_AI에이전트_MCP_사이드카_운영보안_비용표준|(보강 P2) 1인 AI 에이전트·MCP·사이드카 운영 안정성·보안 및 토큰 비용 최적화 표준 아키텍처]]
-- [[46_AI에이전트_입문아키텍처_영업리드보강_n8n_Python_MCP|AI Agents for Beginners – From Architecture to a Working Sales & Lead Enrichment Agent]]
